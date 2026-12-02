@@ -89,7 +89,7 @@
         </div>
         <div class="capability">
           <h3>General ledger figures in cells.</h3>
-          <p><code>NS.GL</code>, <code>NS.BUDGET</code>, <code>NS.PERIOD</code>, <code>NS.ACCOUNTS</code> and <code>NS.INFO</code> return figures into cells, so a management pack, a variance schedule or a statutory disclosure note refreshes rather than being rebuilt.</p>
+          <p><code>DF.GL</code>, <code>DF.BUDGET</code>, <code>DF.PERIOD</code>, <code>DF.ACCOUNTS</code> and <code>DF.INFO</code> return figures into cells, so a management pack, a variance schedule or a statutory disclosure note refreshes rather than being rebuilt.</p>
         </div>
         <div class="capability">
           <h3>Consolidated inside your NetSuite account, not by us.</h3>
@@ -107,7 +107,7 @@
         <div>
           <div class="window">
             <div class="window-bar">Management pack, March 2026.xlsx</div>
-            <p class="formula"><span class="fx">fx</span><code>=NS.GL("4000:4999", "Mar 2026", "UK Holdings Ltd (Consolidated)", "ytd")</code></p>
+            <p class="formula"><span class="fx">fx</span><code>=DF.GL("4000:4999", "Mar 2026", "UK Holdings Ltd (Consolidated)", "ytd")</code></p>
             <div class="window-main">
               <p class="win-title">Income statement, year to date</p>
               <p class="sub">UK Holdings Ltd (Consolidated) &middot; March 2026 &middot; &pound;</p>
@@ -124,8 +124,8 @@
         <div>
           <h3 class="split-head">Built for the pack you already keep.</h3>
           <ol class="rules">
-            <li><b>Budget beside actual.</b> <code>NS.BUDGET</code> takes the same arguments as <code>NS.GL</code>, plus a budget category, so a variance column is just one more formula.</li>
-            <li><b>Period and entity in a cell.</b> Every function reads its period and subsidiary from a cell. <code>NS.PERIOD</code> works out the same period last year, so a pack rolls forward when you change one cell.</li>
+            <li><b>Budget beside actual.</b> <code>DF.BUDGET</code> takes the same arguments as <code>DF.GL</code>, plus a budget category, so a variance column is just one more formula.</li>
+            <li><b>Period and entity in a cell.</b> Every function reads its period and subsidiary from a cell. <code>DF.PERIOD</code> works out the same period last year, so a pack rolls forward when you change one cell.</li>
             <li><b>Open in NetSuite.</b> Select a figure and open the transactions behind it in your NetSuite account, under your own login.</li>
           </ol>
         </div>

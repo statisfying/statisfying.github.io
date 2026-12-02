@@ -3,26 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HappyStats: statutory accounts and iXBRL, UK GAAP and IFRS</title>
-<meta name="description" content="From trial balance to filing-ready iXBRL accounts under UK GAAP or IFRS, single company or group. Runs on your own machine: your data doesn't pass through us.">
+<title>DataFerry: connectors for Oracle NetSuite accounts</title>
+<meta name="description" content="DataFerry is a family of connectors for Oracle NetSuite accounts. DataFerry GL, an add-in that works with Microsoft Excel, puts general ledger figures in your workbook and exports a trial balance HappyStats can read. DataFerry Payments is in development.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://statisfying.com/">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://statisfying.com/">
 <meta property="og:site_name" content="statisfying">
-<meta property="og:title" content="HappyStats: statutory accounts and iXBRL, UK GAAP and IFRS">
-<meta property="og:description" content="From trial balance to filing-ready iXBRL accounts under UK GAAP or IFRS, single company or group. Runs on your own machine: your data doesn't pass through us.">
+<meta property="og:title" content="DataFerry: connectors for Oracle NetSuite accounts">
+<meta property="og:description" content="Connectors for Oracle NetSuite accounts. DataFerry GL puts general ledger figures in your workbook; DataFerry Payments is in development.">
 <meta property="og:image" content="https://statisfying.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="statisfying: from trial balance to filing-ready iXBRL. Statutory accounts under UK GAAP or IFRS, for a single company or a group.">
+<meta property="og:image:alt" content="The DataFerry tugboat, in a hard hat, pushing a spreadsheet.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://statisfying.com/og-image.png">
-<meta name="twitter:title" content="HappyStats: statutory accounts and iXBRL, UK GAAP and IFRS">
-<meta name="twitter:description" content="From trial balance to filing-ready iXBRL accounts under UK GAAP or IFRS, single company or group. Runs on your own machine: your data doesn't pass through us.">
+<meta name="twitter:title" content="DataFerry: connectors for Oracle NetSuite accounts">
+<meta name="twitter:description" content="Connectors for Oracle NetSuite accounts. DataFerry GL puts general ledger figures in your workbook; DataFerry Payments is in development.">
 
 <link rel="stylesheet" href="styles.css">
+<script>
+  // HappyStats moved from the home page to /happystats/. Old links to its
+  // sections still land in the right place.
+  if (['#what', '#how'].includes(window.location.hash)) {
+    window.location.replace('happystats/' + window.location.hash);
+  }
+</script>
 </head>
 <body>
 
@@ -32,8 +39,8 @@
   <div class="wrap">
     <span class="wordmark">statisfying</span>
     <nav class="site-nav" aria-label="Sections">
-      <a href="#what">What it does</a>
-      <a href="#how">How it works</a>
+      <a href="./" aria-current="page">DataFerry</a>
+      <a href="happystats/">HappyStats</a>
       <a href="#approach">Our approach</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -46,162 +53,93 @@
   <section class="hero">
     <div class="wrap">
       <div>
-        <p class="eyebrow">Software tools for accountants</p>
-        <h1>From trial balance to filing-ready iXBRL.</h1>
-        <p class="lede">HappyStats prepares statutory accounts under UK GAAP or IFRS, for a single company or a group, and produces the iXBRL that Companies House and HMRC accept. It runs on your own machine, so your client data does not pass through us.</p>
+        <p class="eyebrow">DataFerry, from statisfying</p>
+        <h1>Ledger figures, carried to and from where you work.</h1>
+        <p class="lede">DataFerry<sup>&trade;</sup> is a family of connectors for Oracle<sup>&reg;</sup> NetSuite accounts and the tools finance teams already use. Each one is named for the job it does.</p>
         <p class="cta">
           <a class="btn btn-primary" href="#contact">Request early access</a>
-          <a class="btn btn-secondary" href="#how">See how it works</a>
+          <a class="btn btn-secondary" href="#gl">See DataFerry GL</a>
         </p>
-        <p class="hero-note">Built by a practising UK accountant. Source code to be available: to inspect, adapt and extend.</p>
+        <p class="hero-note">Built by a practising UK accountant, for the same growing businesses as HappyStats.</p>
       </div>
-      <div>
-        <div class="window">
-          <div class="window-bar">HappyStats &middot; Example Trading Ltd &middot; year ended 31 March 2026</div>
-          <div class="window-body">
-            <div class="window-side">
-              <p class="grp">Entity</p>
-              <p class="it">Setup</p>
-              <p class="it">Periods</p>
-              <p class="grp">Data</p>
-              <p class="it">Trial balance</p>
-              <p class="it">Mappings</p>
-              <p class="grp">Accounts</p>
-              <p class="it on">Statements</p>
-              <p class="it">Notes</p>
-              <p class="it">Generate</p>
-            </div>
-            <div class="window-main">
-              <p class="win-title">Balance sheet</p>
-              <p class="sub">As at 31 March 2026 &middot; &pound;</p>
-              <table class="fig">
-                <tr><th scope="col"><span class="visually-hidden">Line item</span></th><th scope="col">2026</th><th scope="col">2025</th></tr>
-                <tr class="sec"><td>Fixed assets</td><td></td><td></td></tr>
-                <tr><td>Tangible assets</td><td>184,210</td><td>162,904</td></tr>
-                <tr class="sec"><td>Current assets</td><td></td><td></td></tr>
-                <tr><td>Debtors</td><td>96,433</td><td>88,120</td></tr>
-                <tr><td>Cash at bank and in hand</td><td>141,877</td><td>103,562</td></tr>
-                <tr><td>Creditors: amounts falling due within one year</td><td>(118,045)</td><td>(97,311)</td></tr>
-                <tr class="subtot"><td>Net current assets</td><td>120,265</td><td>94,371</td></tr>
-                <tr class="subtot"><td>Total assets less current liabilities</td><td>304,475</td><td>257,275</td></tr>
-                <tr class="tot"><td>Net assets</td><td>304,475</td><td>257,275</td></tr>
-              </table>
-              <p class="check">&#10003; Balances to trial balance &middot; 142 of 142 accounts mapped</p>
-            </div>
-          </div>
-        </div>
-        <p class="illustrative">The screen above is illustrative. The figures are not a real company's.</p>
+      <div class="hero-mark">
+        <img src="assets/dataferry-logo.webp" width="615" height="488" alt="The DataFerry tugboat, in a hard hat, pushing a spreadsheet.">
       </div>
     </div>
   </section>
 
-  <div class="facts">
+  <div class="facts facts-3">
     <div class="wrap">
-      <div class="fact"><b>UK GAAP and IFRS</b><span>FRS 101, FRS 102 including Section 1A, FRS 105, and UK-adopted IFRS</span></div>
-      <div class="fact"><b>iXBRL output</b><span>For Companies House and HMRC</span></div>
-      <div class="fact"><b>Local-first</b><span>Your data does not pass through us</span></div>
-      <div class="fact"><b>Built LLM-first</b><span>An agent can drive it as directly as you can</span></div>
+      <div class="fact"><b>DataFerry GL</b><span>For Oracle NetSuite. In testing, not yet released</span></div>
+      <div class="fact"><b>DataFerry Payments</b><span>For Oracle NetSuite. In development</span></div>
+      <div class="fact"><b>Feeds HappyStats</b><span>A trial balance export its importer reads</span></div>
     </div>
   </div>
 
-  <section class="block" id="what">
+  <section class="block" id="gl">
     <div class="wrap">
-      <p class="eyebrow">What it does</p>
-      <h2>One job, done properly.</h2>
-      <p class="section-lede">HappyStats does the statutory accounts job a finance team in a growing company does every year, without the cost or the set-up of an enterprise platform.</p>
+      <p class="eyebrow">DataFerry GL &middot; for Oracle NetSuite</p>
+      <h2>General ledger figures in your workbook, and a trial balance HappyStats can read.</h2>
+      <p class="section-lede">DataFerry GL is an add-in that works with Microsoft Excel, for Oracle NetSuite OneWorld accounts. It returns general ledger figures into cells, consolidated where you ask for them, and exports a trial balance in one step. It is in live testing against a NetSuite sandbox account and has not been released.</p>
+
       <div class="capabilities">
         <div class="capability">
-          <h3>Trial balance in, statements out.</h3>
-          <p>Import a trial balance from any ledger, or one for each company in a group. HappyStats builds the primary statements, named as your framework names them, with the statements of changes in equity and cash flows where the entity needs them, and the disclosure notes that go with them.</p>
+          <h3>A trial balance you can file from.</h3>
+          <p>Export TB writes a trial balance for a subsidiary, a consolidated group or several entities at once, in the layout the HappyStats importer reads, with a Tie-out sheet showing that the extract agrees with the trial balance report in NetSuite.</p>
         </div>
         <div class="capability">
-          <h3>Mapped to the FRC taxonomy.</h3>
-          <p>Every account is mapped to an element such as <span class="qname">core:PropertyPlantEquipment</span>, taken from the FRC taxonomy entry point for the standard you report under, whether that is FRS 101, FRS 102 (which covers FRS 105 too) or UK-adopted IFRS.</p>
-          <p>Mappings are kept from one year to the next, so next year starts where this year finished.</p>
+          <h3>General ledger figures in cells.</h3>
+          <p><code>NS.GL</code>, <code>NS.BUDGET</code>, <code>NS.PERIOD</code>, <code>NS.ACCOUNTS</code> and <code>NS.INFO</code> return figures into cells, so a management pack, a variance schedule or a statutory disclosure note refreshes rather than being rebuilt.</p>
         </div>
         <div class="capability">
-          <h3>Validated before you file, not after.</h3>
-          <p>Every statement is checked back to the trial balance as you work, so a figure that does not reconcile is found at the mapping stage rather than by Companies House. With Arelle installed, the iXBRL is validated against the taxonomy before you file it.</p>
+          <h3>Consolidated inside your NetSuite account, not by us.</h3>
+          <p>Group figures use the exchange rates held in your NetSuite account, in a script that runs inside that account. Nothing computes a group figure on a vendor's server.</p>
+          <p>No ledger figure, account name, transaction or NetSuite token leaves your machine except to your NetSuite account.</p>
         </div>
         <div class="capability">
-          <h3>Your data does not pass through us.</h3>
-          <p>HappyStats runs on your own machine, and your entity details, trial balances and accounts stay in your own files. There is no statisfying account and no statisfying server in the path, so we never hold your client data.</p>
-          <p>What does leave goes where you send it: your iXBRL to the Companies House filing gateway, and your document to the Companies House validator if you turn that on. Drive HappyStats with a cloud AI model and that provider sees whatever you give it, so for client work, use a local model or check the provider's terms.</p>
+          <h3>Journals and budgets, written back.</h3>
+          <p>A journal sheet in a documented layout posts to your NetSuite account once, with a pre-flight that refuses an unbalanced sheet, a closed period or an account the subsidiary cannot use before anything is sent. Budget rows upload the same way.</p>
+          <p>Write-back is built and still in testing. It is not part of early access.</p>
         </div>
       </div>
+
+      <div class="ferry-split">
+        <div>
+          <div class="window">
+            <div class="window-bar">Management pack, March 2026.xlsx</div>
+            <p class="formula"><span class="fx">fx</span><code>=NS.GL("4000:4999", "Mar 2026", "UK Holdings Ltd (Consolidated)", "ytd")</code></p>
+            <div class="window-main">
+              <p class="win-title">Income statement, year to date</p>
+              <p class="sub">UK Holdings Ltd (Consolidated) &middot; March 2026 &middot; &pound;</p>
+              <table class="fig">
+                <tr><th scope="col">Accounts</th><th scope="col">Actual</th><th scope="col">Budget</th></tr>
+                <tr><td>Revenue &middot; 4000:4999</td><td>(1,284,500)</td><td>(1,250,000)</td></tr>
+                <tr><td>Cost of sales &middot; 5000:5999</td><td>742,310</td><td>725,000</td></tr>
+                <tr class="tot"><td>Gross profit</td><td>(542,190)</td><td>(525,000)</td></tr>
+              </table>
+            </div>
+          </div>
+          <p class="illustrative">Illustrative. The figures are not a real company's. Debits are positive and credits negative, so revenue shows in brackets.</p>
+        </div>
+        <div>
+          <h3 class="split-head">Built for the pack you already keep.</h3>
+          <ol class="rules">
+            <li><b>Budget beside actual.</b> <code>NS.BUDGET</code> takes the same arguments as <code>NS.GL</code>, plus a budget category, so a variance column is just one more formula.</li>
+            <li><b>Period and entity in a cell.</b> Every function reads its period and subsidiary from a cell. <code>NS.PERIOD</code> works out the same period last year, so a pack rolls forward when you change one cell.</li>
+            <li><b>Open in NetSuite.</b> Select a figure and open the transactions behind it in your NetSuite account, under your own login.</li>
+          </ol>
+        </div>
+      </div>
+
+      <p class="platform-note"><b>Runs on Microsoft Windows only.</b> Works with Microsoft Excel 2016, 2019, 2021, 2024 and Microsoft 365, 32-bit and 64-bit, on Windows 10 22H2 and Windows 11. A Mac version is not currently planned. A workbook still travels: someone without the add-in opens it and sees the figures as they were saved.</p>
     </div>
   </section>
 
-  <section class="block block-alt" id="how">
+  <section class="block block-alt" id="payments">
     <div class="wrap">
-      <p class="eyebrow">How HappyStats works</p>
-      <h2>One figure, from the ledger to the filed tag.</h2>
-      <p class="section-lede">The same four steps every year, followed here on a single number. Tangible assets of 184,210 starts as three accounts in the trial balance and ends as a tagged fact in the iXBRL that Companies House receives. Nothing in between is retyped, and every step is checked against the one before it.</p>
-      <div class="trace">
-
-        <div class="trace-step">
-          <p class="trace-n">01</p>
-          <div class="trace-say">
-            <h3>Import</h3>
-            <p>A trial balance from any ledger, plus last year's accounts for the comparatives. The figure arrives as three separate ledger accounts, exactly as the bookkeeping system exported them.</p>
-          </div>
-          <div class="trace-show">
-            <table class="mini">
-              <tr><th scope="col">Trial balance</th><th scope="col">&pound;</th></tr>
-              <tr><td>0050 Plant and machinery</td><td>142,700</td></tr>
-              <tr><td>0060 Motor vehicles</td><td>96,500</td></tr>
-              <tr><td>0070 Accumulated depreciation</td><td>(54,990)</td></tr>
-              <tr class="tot"><td>Carried</td><td>184,210</td></tr>
-            </table>
-          </div>
-        </div>
-
-        <div class="trace-step">
-          <p class="trace-n">02</p>
-          <div class="trace-say">
-            <h3>Map</h3>
-            <p>All three accounts take one taxonomy element, from the FRC entry point for the standard you report under. Confirm it in the first year and it is kept: next year the same codes arrive already mapped, and only the figures change.</p>
-          </div>
-          <div class="trace-show">
-            <table class="mini mini-stack">
-              <tr><th scope="col">Account</th><th scope="col">Element</th></tr>
-              <tr><td>0050, 0060, 0070</td><td><span class="chip">core:PropertyPlantEquipment</span></td></tr>
-            </table>
-            <p class="trace-foot">142 of 142 accounts mapped</p>
-          </div>
-        </div>
-
-        <div class="trace-step">
-          <p class="trace-n">03</p>
-          <div class="trace-say">
-            <h3>Review</h3>
-            <p>The statements and the notes are built from the mapped figures rather than retyped from them, so the face of the balance sheet and the fixed asset note carry the same number by construction.</p>
-          </div>
-          <div class="trace-show">
-            <table class="mini">
-              <tr><th scope="col">Fixed assets</th><th scope="col">2026</th><th scope="col">2025</th></tr>
-              <tr><td>Tangible assets</td><td>184,210</td><td>162,904</td></tr>
-              <tr><td>Note 8, tangible assets</td><td>184,210</td><td>162,904</td></tr>
-            </table>
-          </div>
-        </div>
-
-        <div class="trace-step">
-          <p class="trace-n">04</p>
-          <div class="trace-say">
-            <h3>File</h3>
-            <p>The tag Companies House and HMRC read. You can open the file yourself and find your own trial balance inside it, which is the whole point of the three steps above.</p>
-          </div>
-          <div class="trace-show">
-            <pre class="codeblk">&lt;ix:nonFraction
-  name="<b>core:PropertyPlantEquipment</b>"
-  contextRef="FY2026" unitRef="GBP"
-  format="<b>ixt:numcommadot</b>"
-  decimals="0"&gt;<b>184,210</b>&lt;/ix:nonFraction&gt;</pre>
-          </div>
-        </div>
-
-      </div>
+      <p class="eyebrow">DataFerry Payments (working name) &middot; for Oracle NetSuite</p>
+      <h2>Payments and the ledger, kept in step.</h2>
+      <p class="section-lede">In development. A connector for Oracle NetSuite accounts that works with Stripe, covering customers, invoice collection, payments, refunds and payout reconciliation, where you choose which system owns each record and which way each one syncs. It is being built and tested against simulated accounts and a NetSuite sandbox account. There is no release date yet.</p>
     </div>
   </section>
 
@@ -226,12 +164,23 @@
     </div>
   </section>
 
+  <section class="band band-text-only" aria-labelledby="happystats-band">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Also from statisfying</p>
+        <h2 id="happystats-band">HappyStats: from trial balance to filing-ready iXBRL.</h2>
+        <p class="band-text">HappyStats prepares statutory accounts under UK GAAP or IFRS, for a single company or a group, and produces the iXBRL that Companies House and HMRC accept. It imports the trial balance DataFerry GL exports.</p>
+      </div>
+      <a class="btn btn-secondary" href="happystats/">About HappyStats</a>
+    </div>
+  </section>
+
   <section class="block block-alt contact" id="contact">
     <div class="wrap">
       <div>
         <p class="eyebrow">Get in touch</p>
-        <h2>Request early access.</h2>
-        <p class="section-lede">Early access is open to finance teams in UK start-ups, scale-ups and SMEs preparing accounts under FRS 101, FRS 102, FRS 105 or UK-adopted IFRS. Tell us what you file and we will be in touch within two working days.</p>
+        <h2>Request early access to DataFerry.</h2>
+        <p class="section-lede">Early access to DataFerry GL is for finance teams on Oracle NetSuite OneWorld who prepare management or statutory accounts in Excel workbooks. Tell us how your NetSuite account is set up and we will be in touch within two working days. If it is DataFerry Payments or HappyStats you are after, say so below.</p>
         <p class="form-hint">We use what you send only to reply to you, and we do not pass it on. Statisfying Ltd is the data controller: the <a href="privacy/">privacy notice</a> says what that means in practice.</p>
       </div>
       <div class="contact-form">
@@ -254,6 +203,7 @@
           <div class="field">
             <label for="interest">I'm interested in</label>
             <select id="interest" name="interest">
+              <option>DataFerry early access</option>
               <option>HappyStats early access</option>
               <option>Building a tool with you</option>
               <option>Something else</option>
@@ -285,8 +235,12 @@
       </div>
       <div>
         <p class="col-head">HappyStats</p>
-        <a href="#what">What it does</a>
-        <a href="#how">How it works</a>
+        <a href="happystats/#what">What it does</a>
+        <a href="happystats/#how">How it works</a>
+      </div>
+      <div>
+        <p class="col-head">DataFerry</p>
+        <a href="./">About DataFerry</a>
       </div>
       <div>
         <p class="col-head">statisfying</p>
@@ -296,6 +250,7 @@
       </div>
     </div>
     <p class="legal">Statisfying Ltd is a company registered in England and Wales, company number 17343447. Registered office: 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ.</p>
+    <p class="tm-notice">DataFerry is a trademark of Statisfying Ltd. Oracle, Java, MySQL, and NetSuite are registered trademarks of Oracle and/or its affiliates. Microsoft, Excel, Microsoft 365 and Windows are trademarks of the Microsoft group of companies. Stripe is a trademark of Stripe, Inc. Other names may be trademarks of their respective owners. DataFerry is not endorsed by Oracle, Microsoft or Stripe.</p>
   </div>
 </footer>
 
@@ -303,6 +258,12 @@
   const form = document.getElementById('contact-form');
   const status = document.getElementById('form-status');
   const button = form.querySelector('button[type="submit"]');
+
+  // The HappyStats page links here as ?interest=happystats, so the form
+  // arrives already set to what the visitor came for.
+  if (new URLSearchParams(window.location.search).get('interest') === 'happystats') {
+    document.getElementById('interest').value = 'HappyStats early access';
+  }
 
   // The Web3Forms client script pulls in hCaptcha, which sets a cookie and sends
   // the visitor's IP to a third party. Only someone using the form needs it, so

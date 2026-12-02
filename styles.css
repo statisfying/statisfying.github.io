@@ -260,7 +260,7 @@ button:disabled{opacity:.6;cursor:default}
    green 800 clears WCAG AA: green 100 10.8:1, green 200 9.3:1, green 300 6.9:1. */
 .site-footer{background:var(--green-800);color:var(--green-100);padding:48px 0 32px;font-size:14px}
 .site-footer .wordmark{color:var(--text-inverse)}
-.site-footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:32px}
+.site-footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
 .site-footer p{max-width:26em;margin-top:8px;color:var(--green-200)}
 .site-footer .col-head{font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--green-300);margin:0 0 12px}
 .site-footer a{display:block;margin-bottom:8px;color:var(--green-100)}
@@ -311,6 +311,62 @@ button:disabled{opacity:.6;cursor:default}
   h2{font-size:26px}
   .site-footer .cols{grid-template-columns:minmax(0,1fr)}
   .illustrative{text-align:left}
+}
+
+/* ── DataFerry ─────────────────────────────────────────────────────────────
+   The family page, and the band on the homepage that points to it. The tugboat
+   is DataFerry's own mark, so it is the one picture on the site: shown at a
+   size that names the product rather than decorating the page. */
+.hero-mark img{display:block;width:100%;max-width:380px;height:auto;margin:0 auto}
+/* Trademark marks sit small and do not open up the line they are on. */
+sup{font-size:.55em;line-height:0;vertical-align:super}
+.site-footer .tm-notice{margin-top:12px;max-width:var(--measure-prose);color:var(--green-300);font-size:12px}
+/* The company line shares .legal with the legal pages' main, which adds 72px below it; in the footer that only pushed the notice away. */
+.site-footer .legal{padding-bottom:0}
+.facts.facts-3 .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}
+.capability code,.rules code,.band code{font-family:var(--font-mono);font-size:13px;color:var(--ink-700)}
+
+/* The formula bar: what the cell in the example actually holds. */
+.formula{display:flex;align-items:baseline;gap:10px;padding:8px 14px;border-bottom:1px solid var(--border);background:var(--surface);overflow-x:auto}
+.formula .fx{font-style:italic;font-size:12px;color:var(--text-muted);flex:none}
+.formula code{font-family:var(--font-mono);font-size:12px;color:var(--ink-700);white-space:nowrap}
+
+.ferry-split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start;margin-top:56px}
+.split-head{font-family:var(--font-display);font-size:var(--text-xl);font-weight:700;line-height:var(--leading-snug);letter-spacing:var(--tracking-tight);margin-bottom:12px}
+.rules{list-style:none;counter-reset:rule}
+.rules li{counter-increment:rule;position:relative;padding:14px 0 14px 44px;border-top:1px solid var(--rule);font-size:15px;color:var(--ink-700)}
+.rules li:last-child{border-bottom:1px solid var(--rule)}
+.rules li::before{content:counter(rule,decimal-leading-zero);position:absolute;left:0;top:12px;font-family:var(--font-display);font-size:22px;font-weight:700;line-height:1.1;color:var(--green-300)}
+.rules b{color:var(--text);font-weight:600}
+.platform-note{margin-top:40px;max-width:var(--web-wrap);font-size:15px;color:var(--ink-700)}
+.platform-note b{color:var(--text)}
+
+/* Homepage band: DataFerry in one line, with its mark. */
+.band{border-top:1px solid var(--border);padding:48px 0}
+.band .wrap{display:grid;grid-template-columns:132px minmax(0,1fr) auto;gap:32px;align-items:center}
+.band img{display:block;width:132px;height:auto}
+.band h2{font-size:24px;margin:8px 0 6px}
+.band p.band-text{font-size:15px;color:var(--ink-700);max-width:var(--web-wrap)}
+.band.band-text-only .wrap{grid-template-columns:minmax(0,1fr) auto}
+
+@media (max-width:900px){
+  .ferry-split{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:40px}
+  /* Three facts stay in one row down to phone width; the 2-up rules above are for four. */
+  .facts.facts-3 .fact:nth-child(3){border-left:1px solid var(--border)}
+  .facts.facts-3 .fact:nth-child(n+3){border-top:none}
+  .hero-mark img{max-width:300px}
+  .band .wrap{grid-template-columns:96px minmax(0,1fr);gap:20px}
+  .band img{width:96px}
+  .band .btn{grid-column:1 / -1;justify-self:start}
+  .band.band-text-only .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .hero-mark img{max-width:240px}
+  .facts.facts-3 .wrap{grid-template-columns:minmax(0,1fr)}
+  .facts.facts-3 .fact:nth-child(n+2){border-left:none;border-top:1px solid var(--border)}
+  /* Beside the text the mark left the copy a column too narrow to read; stacked, it leads. */
+  .band .wrap{grid-template-columns:minmax(0,1fr);gap:16px}
+  .band img{width:88px}
 }
 
 /* Visually hidden, still read by a screen reader. */

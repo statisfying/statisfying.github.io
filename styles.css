@@ -28,7 +28,7 @@
   --sand-150:#f7f2e9;
   --sand-200:#e5ddcd;
   --sand-300:#d9cfba;
-  --sand-600:#7a7365;
+  --sand-600:#756e61;    /* muted text, the toolkit value: 4.53:1 on sand 150, 4.64:1 on sand 100, 4.97:1 on sand 50 (was #7a7365, under 4.5:1 on 100 and 150) */
   --ink-700:#4a463c;
   --ink-900:#211f1a;
 

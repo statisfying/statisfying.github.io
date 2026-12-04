@@ -1,8 +1,10 @@
 # GitHub Pages builds this site with Jekyll on every push to main.
 #
-# Only a page that starts with front matter (two lines of ---) is processed;
-# everything else, happysync/ included, is published byte for byte. The pages
-# with front matter pull the shared header and footer from _includes/.
+# Only a file that starts with front matter (two lines of ---) is processed;
+# other published files, happysync/ included, are copied unchanged. Which files
+# Jekyll publishes at all follows its own rules (it skips most names starting
+# with _ or ., for example) and the exclude list below. The pages with front
+# matter pull the shared header and footer from _includes/.
 #
 # Preview locally, as GitHub Pages will publish it:
 #   jekyll serve

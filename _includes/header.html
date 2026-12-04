@@ -8,12 +8,16 @@
     interest: happystats               pre-selects that product on the contact form
 
   Links are written from the site root, so the same copy works at any depth.
+  The one exception is the home page, whose own sections (#approach, #contact)
+  are linked by fragment alone: a root link would reload the page when it was
+  opened with ?interest=, losing the form's selection and anything typed.
   The two menus are <details> elements: they open and close with no script.
   assets/site-nav.js only adds closing on Escape or a click elsewhere.
 {%- endcomment -%}
 {%- assign in_products = false -%}
 {%- if page.nav == "dataferry" or page.nav == "happystats" -%}{%- assign in_products = true -%}{%- endif -%}
-{%- capture contact_href -%}/{% if page.interest %}?interest={{ page.interest }}{% endif %}#contact{%- endcapture -%}
+{%- if page.url == "/" -%}{%- assign home = "" -%}{%- else -%}{%- assign home = "/" -%}{%- endif -%}
+{%- capture contact_href -%}{% if page.interest %}/?interest={{ page.interest }}{% else %}{{ home }}{% endif %}#contact{%- endcapture -%}
 <header class="site-header">
   <div class="wrap">
     <a class="wordmark" href="/">statisfying</a>
@@ -25,7 +29,7 @@
           <a href="/happystats/"{% if page.nav == "happystats" %} aria-current="page"{% endif %}><b>HappyStats</b><span>From trial balance to filing-ready iXBRL.</span></a>
         </div>
       </details>
-      <a href="/#approach">Our approach</a>
+      <a href="{{ home }}#approach">Our approach</a>
       <a href="{{ contact_href }}">Contact</a>
     </nav>
     <a class="btn btn-primary btn-sm header-cta" href="{{ contact_href }}"><span class="cta-long">Request early access</span><span class="cta-short">Early access</span></a>
@@ -36,7 +40,7 @@
         <a href="/"{% if page.nav == "dataferry" %} aria-current="page"{% endif %}>DataFerry</a>
         <a href="/happystats/"{% if page.nav == "happystats" %} aria-current="page"{% endif %}>HappyStats</a>
         <p class="nav-group">statisfying</p>
-        <a href="/#approach">Our approach</a>
+        <a href="{{ home }}#approach">Our approach</a>
         <a href="{{ contact_href }}">Contact</a>
       </nav>
     </details>

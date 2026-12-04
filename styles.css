@@ -112,7 +112,8 @@ a:hover{color:var(--accent-hover)}
 
 .wrap{max-width:var(--page-wrap);margin:0 auto;padding:0 24px}
 
-.skip-link{position:absolute;left:-9999px;top:0;background:var(--surface);color:var(--text);padding:10px 16px;border:1px solid var(--border);border-radius:var(--radius);z-index:10}
+/* Above the header (z-index 20), or the focused link is painted underneath it. */
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--surface);color:var(--text);padding:10px 16px;border:1px solid var(--border);border-radius:var(--radius);z-index:30}
 .skip-link:focus{left:16px;top:16px}
 
 /* ── Header ── */
@@ -122,6 +123,8 @@ a:hover{color:var(--accent-hover)}
 .site-header{position:relative;z-index:20;border-bottom:1px solid var(--border);background:var(--bg-web)}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}
 .wordmark{font-family:var(--font-display);font-weight:800;font-size:24px;letter-spacing:var(--tracking-wordmark);color:var(--accent)}
+/* The header's wordmark is a link: give it a 44px tap target. */
+.site-header .wordmark{display:inline-flex;align-items:center;min-height:44px}
 .site-nav{display:flex;align-items:center;gap:24px;font-size:14px}
 .site-nav > a,.nav-menu > summary{display:flex;align-items:center;gap:6px;height:64px;position:relative;color:var(--ink-700);cursor:pointer}
 .site-nav > a:hover,.nav-menu > summary:hover,.nav-menu[open] > summary{color:var(--text)}

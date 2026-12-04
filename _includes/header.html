@@ -1,0 +1,49 @@
+{%- comment -%}
+  The site header, shared by every page through {% include header.html %}.
+  Edit it here, never in a page: GitHub Pages runs Jekyll on every push to main
+  and stamps this into each page that has front matter.
+
+  Front matter a page can set:
+    nav:      dataferry | happystats   marks the product the visitor is reading
+    interest: happystats               pre-selects that product on the contact form
+
+  Links are written from the site root, so the same copy works at any depth.
+  The one exception is the home page, whose own sections (#approach, #contact)
+  are linked by fragment alone: a root link would reload the page when it was
+  opened with ?interest=, losing the form's selection and anything typed.
+  The two menus are <details> elements: they open and close with no script.
+  assets/site-nav.js only adds closing on Escape or a click elsewhere.
+{%- endcomment -%}
+{%- assign in_products = false -%}
+{%- if page.nav == "dataferry" or page.nav == "happystats" -%}{%- assign in_products = true -%}{%- endif -%}
+{%- if page.url == "/" -%}{%- assign home = "" -%}{%- else -%}{%- assign home = "/" -%}{%- endif -%}
+{%- capture contact_href -%}{% if page.interest %}/?interest={{ page.interest }}{% else %}{{ home }}{% endif %}#contact{%- endcapture -%}
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="/">statisfying</a>
+    <nav class="site-nav" aria-label="Site">
+      <details class="nav-menu">
+        <summary{% if in_products %} class="is-current"{% endif %}>Products <span class="chev" aria-hidden="true">&#9662;</span></summary>
+        <div class="nav-panel">
+          <a href="/"{% if page.nav == "dataferry" %} aria-current="page"{% endif %}><b>DataFerry</b><span>Connectors for Oracle<sup>&reg;</sup> NetSuite accounts.</span></a>
+          <a href="/happystats/"{% if page.nav == "happystats" %} aria-current="page"{% endif %}><b>HappyStats</b><span>From trial balance to filing-ready iXBRL.</span></a>
+        </div>
+      </details>
+      <a href="{{ home }}#approach">Our approach</a>
+      <a href="{{ contact_href }}">Contact</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="{{ contact_href }}"><span class="cta-long">Request early access</span><span class="cta-short">Early access</span></a>
+    <details class="nav-mobile">
+      <summary><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Menu</summary>
+      <nav class="nav-mobile-panel" aria-label="Site">
+        <p class="nav-group">Products</p>
+        <a href="/"{% if page.nav == "dataferry" %} aria-current="page"{% endif %}>DataFerry</a>
+        <a href="/happystats/"{% if page.nav == "happystats" %} aria-current="page"{% endif %}>HappyStats</a>
+        <p class="nav-group">statisfying</p>
+        <a href="{{ home }}#approach">Our approach</a>
+        <a href="{{ contact_href }}">Contact</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<script src="/assets/site-nav.js" defer></script>

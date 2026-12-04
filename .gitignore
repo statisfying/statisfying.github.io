@@ -1,2 +1,6 @@
 # Lavish Editor review artifacts, not part of the site.
 .lavish/
+
+# Jekyll build output and cache (local preview only).
+_site/
+.jekyll-cache/

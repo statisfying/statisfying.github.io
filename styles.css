@@ -28,7 +28,7 @@
   --sand-150:#f7f2e9;
   --sand-200:#e5ddcd;
   --sand-300:#d9cfba;
-  --sand-600:#7a7365;
+  --sand-600:#756e61;    /* muted text, the toolkit value: 4.53:1 on sand 150, 4.64:1 on sand 100, 4.97:1 on sand 50 (was #7a7365, under 4.5:1 on 100 and 150) */
   --ink-700:#4a463c;
   --ink-900:#211f1a;
 
@@ -112,16 +112,50 @@ a:hover{color:var(--accent-hover)}
 
 .wrap{max-width:var(--page-wrap);margin:0 auto;padding:0 24px}
 
-.skip-link{position:absolute;left:-9999px;top:0;background:var(--surface);color:var(--text);padding:10px 16px;border:1px solid var(--border);border-radius:var(--radius);z-index:10}
+/* Above the header (z-index 20), or the focused link is painted underneath it. */
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--surface);color:var(--text);padding:10px 16px;border:1px solid var(--border);border-radius:var(--radius);z-index:30}
 .skip-link:focus{left:16px;top:16px}
 
 /* ── Header ── */
-.site-header{border-bottom:1px solid var(--border);background:var(--bg-web)}
+/* One header for every page, from _includes/header.html. Only the "you are here"
+   marker changes from page to page: a green rule on the Products item when the
+   visitor is on a product page, and a tinted row for that product in the panel. */
+.site-header{position:relative;z-index:20;border-bottom:1px solid var(--border);background:var(--bg-web)}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}
 .wordmark{font-family:var(--font-display);font-weight:800;font-size:24px;letter-spacing:var(--tracking-wordmark);color:var(--accent)}
-.site-nav{display:flex;gap:24px;font-size:14px}
-.site-nav a{color:var(--ink-700)}
-.site-nav a:hover{color:var(--text)}
+/* The header's wordmark is a link: give it a 44px tap target. */
+.site-header .wordmark{display:inline-flex;align-items:center;min-height:44px}
+.site-nav{display:flex;align-items:center;gap:24px;font-size:14px}
+.site-nav > a,.nav-menu > summary{display:flex;align-items:center;gap:6px;height:64px;position:relative;color:var(--ink-700);cursor:pointer}
+.site-nav > a:hover,.nav-menu > summary:hover,.nav-menu[open] > summary{color:var(--text)}
+.site-header summary{list-style:none}
+.site-header summary::-webkit-details-marker{display:none}
+/* The rule sits on the header's own bottom border, like a tab. */
+.nav-menu > summary.is-current{color:var(--text)}
+.nav-menu > summary.is-current::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent)}
+.nav-menu .chev{font-size:11px;transition:transform var(--dur-instant) ease}
+.nav-menu[open] .chev{transform:rotate(180deg)}
+.nav-menu{position:relative}
+/* The panel genuinely lifts over the page, so it takes the modal shadow. */
+.nav-panel{position:absolute;top:100%;left:-16px;width:460px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:8px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow-modal)}
+.nav-panel a{display:block;padding:12px 14px;border-radius:var(--radius);color:var(--text)}
+.nav-panel a:hover{background:var(--bg);color:var(--text)}
+.nav-panel a[aria-current]{background:var(--accent-tint)}
+.nav-panel b{display:block;font-family:var(--font-display);font-size:16px;color:var(--green-800)}
+.nav-panel span{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:var(--ink-700)}
+.cta-short{display:none}
+
+/* Phones and tablets: the same links, folded into a Menu panel. */
+.nav-mobile{display:none}
+.nav-mobile > summary{display:inline-flex;align-items:center;gap:8px;min-height:var(--control-h);padding:0 14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);font-size:14px;font-weight:600;color:var(--text);cursor:pointer;transition:var(--transition-interactive)}
+.nav-mobile > summary:hover,.nav-mobile[open] > summary{background:var(--bg)}
+.nav-mobile .bars{display:flex;flex-direction:column;justify-content:space-between;width:14px;height:10px}
+.nav-mobile .bars i{display:block;height:2px;border-radius:1px;background:var(--text)}
+.nav-mobile-panel{position:absolute;left:0;right:0;top:100%;padding-bottom:8px;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:var(--shadow)}
+.nav-mobile-panel .nav-group{padding:14px 24px 6px;font-size:11px;font-weight:600;letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--text-muted)}
+.nav-mobile-panel a{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 24px;border-top:1px solid var(--border);font-size:15px;color:var(--text)}
+.nav-mobile-panel a::after{content:"\203A";font-size:18px;color:var(--text-muted)}
+.nav-mobile-panel a[aria-current]{font-weight:600;color:var(--accent-deep);box-shadow:inset 3px 0 0 var(--accent)}
 
 /* ── Buttons ── */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:var(--control-h);font:600 15px/1 var(--font-body);padding:0 16px;border:1px solid transparent;border-radius:var(--radius);cursor:pointer;transition:var(--transition-interactive)}
@@ -258,14 +292,20 @@ button:disabled{opacity:.6;cursor:default}
 /* ── Footer ── */
 /* Footer colours come from the green ramp, not one-off hexes. Each pairing on
    green 800 clears WCAG AA: green 100 10.8:1, green 200 9.3:1, green 300 6.9:1. */
-.site-footer{background:var(--green-800);color:var(--green-100);padding:48px 0 32px;font-size:14px}
+.site-footer{background:var(--green-800);color:var(--green-100);padding:32px 0 28px;font-size:14px}
 .site-footer .wordmark{color:var(--text-inverse)}
-.site-footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
-.site-footer p{max-width:26em;margin-top:8px;color:var(--green-200)}
-.site-footer .col-head{font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--green-300);margin:0 0 12px}
-.site-footer a{display:block;margin-bottom:8px;color:var(--green-100)}
-.site-footer a:hover{color:var(--text-inverse)}
-.site-footer .legal{border-top:1px solid var(--green-700);margin-top:40px;padding-top:20px;max-width:var(--measure-prose);color:var(--green-300);font-size:13px}
+/* The global focus ring is green 500, which is under 3:1 on green 800; green 200 is 9.3:1. */
+.site-footer :focus-visible{outline-color:var(--green-200)}
+.footer-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px}
+.footer-nav{display:flex;flex-wrap:wrap;gap:0 24px}
+.footer-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--green-100)}
+.footer-nav a:hover{color:var(--text-inverse);text-decoration:underline;text-underline-offset:3px}
+.footer-nav a[aria-current]{color:var(--text-inverse)}
+.footer-base{border-top:1px solid var(--green-700);margin-top:16px;padding-top:20px;color:var(--green-300);font-size:13px}
+.footer-base p{max-width:var(--measure-prose)}
+.footer-base p + p{margin-top:8px}
+.footer-copy{color:var(--green-200)}
+.site-footer .tm-notice{font-size:12px}
 
 /* ── Responsive ── */
 @media (max-width:900px){
@@ -279,9 +319,11 @@ button:disabled{opacity:.6;cursor:default}
   .fact:nth-child(3){border-left:none}
   .fact:nth-child(n+3){border-top:1px solid var(--border)}
   .principles{grid-template-columns:minmax(0,1fr);gap:24px}
-  .site-footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* The nav folds into the Menu panel; the button stays as the one persistent action. */
   .site-nav{display:none}
-  /* With the nav gone, the header button is the page's one persistent action. */
+  .nav-mobile{display:block}
+  .site-header .wrap{justify-content:flex-start;gap:8px}
+  .wordmark{margin-right:auto}
   .btn-sm{min-height:var(--control-h)}
   h1{font-size:36px}
   .block{padding:56px 0}
@@ -289,6 +331,10 @@ button:disabled{opacity:.6;cursor:default}
 @media (max-width:560px){
   /* Narrow phones: 16px gutters, so the hCaptcha iframe (302px fixed) fits. */
   .wrap{padding:0 16px}
+  .nav-mobile-panel .nav-group,.nav-mobile-panel a{padding-left:16px;padding-right:16px}
+  /* Wordmark, button and Menu do not fit a 390px phone with the full label. */
+  .cta-long{display:none}
+  .cta-short{display:inline}
   .contact-form{padding:20px 16px}
   /* The window's nav rail costs 132px the statement needs more. */
   .window-body{grid-template-columns:minmax(0,1fr)}
@@ -309,7 +355,6 @@ button:disabled{opacity:.6;cursor:default}
   .mini-stack tr:first-child{display:block;border-bottom:1px solid var(--border)}
   h1{font-size:32px}
   h2{font-size:26px}
-  .site-footer .cols{grid-template-columns:minmax(0,1fr)}
   .illustrative{text-align:left}
 }
 
@@ -320,9 +365,6 @@ button:disabled{opacity:.6;cursor:default}
 .hero-mark img{display:block;width:100%;max-width:380px;height:auto;margin:0 auto}
 /* Trademark marks sit small and do not open up the line they are on. */
 sup{font-size:.55em;line-height:0;vertical-align:super}
-.site-footer .tm-notice{margin-top:12px;max-width:var(--measure-prose);color:var(--green-300);font-size:12px}
-/* The company line shares .legal with the legal pages' main, which adds 72px below it; in the footer that only pushed the notice away. */
-.site-footer .legal{padding-bottom:0}
 .facts.facts-3 .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}
 .capability code,.rules code,.band code{font-family:var(--font-mono);font-size:13px;color:var(--ink-700)}
 

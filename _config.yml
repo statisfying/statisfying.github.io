@@ -2,7 +2,7 @@
 #
 # Only a page that starts with front matter (two lines of ---) is processed;
 # everything else, happysync/ included, is published byte for byte. The pages
-# with front matter pull the shared header from _includes/header.html.
+# with front matter pull the shared header and footer from _includes/.
 #
 # Preview locally, as GitHub Pages will publish it:
 #   jekyll serve

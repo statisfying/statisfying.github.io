@@ -289,14 +289,20 @@ button:disabled{opacity:.6;cursor:default}
 /* ── Footer ── */
 /* Footer colours come from the green ramp, not one-off hexes. Each pairing on
    green 800 clears WCAG AA: green 100 10.8:1, green 200 9.3:1, green 300 6.9:1. */
-.site-footer{background:var(--green-800);color:var(--green-100);padding:48px 0 32px;font-size:14px}
+.site-footer{background:var(--green-800);color:var(--green-100);padding:32px 0 28px;font-size:14px}
 .site-footer .wordmark{color:var(--text-inverse)}
-.site-footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
-.site-footer p{max-width:26em;margin-top:8px;color:var(--green-200)}
-.site-footer .col-head{font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--green-300);margin:0 0 12px}
-.site-footer a{display:block;margin-bottom:8px;color:var(--green-100)}
-.site-footer a:hover{color:var(--text-inverse)}
-.site-footer .legal{border-top:1px solid var(--green-700);margin-top:40px;padding-top:20px;max-width:var(--measure-prose);color:var(--green-300);font-size:13px}
+/* The global focus ring is green 500, which is under 3:1 on green 800; green 200 is 9.3:1. */
+.site-footer :focus-visible{outline-color:var(--green-200)}
+.footer-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px}
+.footer-nav{display:flex;flex-wrap:wrap;gap:0 24px}
+.footer-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--green-100)}
+.footer-nav a:hover{color:var(--text-inverse);text-decoration:underline;text-underline-offset:3px}
+.footer-nav a[aria-current]{color:var(--text-inverse)}
+.footer-base{border-top:1px solid var(--green-700);margin-top:16px;padding-top:20px;color:var(--green-300);font-size:13px}
+.footer-base p{max-width:var(--measure-prose)}
+.footer-base p + p{margin-top:8px}
+.footer-copy{color:var(--green-200)}
+.site-footer .tm-notice{font-size:12px}
 
 /* ── Responsive ── */
 @media (max-width:900px){
@@ -310,7 +316,6 @@ button:disabled{opacity:.6;cursor:default}
   .fact:nth-child(3){border-left:none}
   .fact:nth-child(n+3){border-top:1px solid var(--border)}
   .principles{grid-template-columns:minmax(0,1fr);gap:24px}
-  .site-footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
   /* The nav folds into the Menu panel; the button stays as the one persistent action. */
   .site-nav{display:none}
   .nav-mobile{display:block}
@@ -347,7 +352,6 @@ button:disabled{opacity:.6;cursor:default}
   .mini-stack tr:first-child{display:block;border-bottom:1px solid var(--border)}
   h1{font-size:32px}
   h2{font-size:26px}
-  .site-footer .cols{grid-template-columns:minmax(0,1fr)}
   .illustrative{text-align:left}
 }
 
@@ -358,9 +362,6 @@ button:disabled{opacity:.6;cursor:default}
 .hero-mark img{display:block;width:100%;max-width:380px;height:auto;margin:0 auto}
 /* Trademark marks sit small and do not open up the line they are on. */
 sup{font-size:.55em;line-height:0;vertical-align:super}
-.site-footer .tm-notice{margin-top:12px;max-width:var(--measure-prose);color:var(--green-300);font-size:12px}
-/* The company line shares .legal with the legal pages' main, which adds 72px below it; in the footer that only pushed the notice away. */
-.site-footer .legal{padding-bottom:0}
 .facts.facts-3 .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}
 .capability code,.rules code,.band code{font-family:var(--font-mono);font-size:13px;color:var(--ink-700)}
 

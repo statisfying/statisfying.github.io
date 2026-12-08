@@ -108,6 +108,9 @@ body{
 
 a{color:var(--accent-deep);text-decoration:none}
 a:hover{color:var(--accent-hover)}
+/* A link inside running text needs a cue besides colour: green 700 is only
+   1.16:1 against ink 700 body text, under WCAG's 3:1 for colour alone. */
+.bp-detail a,.legal-body a,.summary a,.form-hint a{text-decoration:underline;text-underline-offset:3px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 .wrap{max-width:var(--page-wrap);margin:0 auto;padding:0 24px}
@@ -131,8 +134,8 @@ a:hover{color:var(--accent-hover)}
 .site-header summary{list-style:none}
 .site-header summary::-webkit-details-marker{display:none}
 /* The rule sits on the header's own bottom border, like a tab. */
-.nav-menu > summary.is-current{color:var(--text)}
-.nav-menu > summary.is-current::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent)}
+.nav-menu > summary.is-current,.site-nav > a[aria-current]{color:var(--text)}
+.nav-menu > summary.is-current::after,.site-nav > a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent)}
 .nav-menu .chev{font-size:11px;transition:transform var(--dur-instant) ease}
 .nav-menu[open] .chev{transform:rotate(180deg)}
 .nav-menu{position:relative}
@@ -266,7 +269,16 @@ h2{font-family:var(--font-display);font-size:30px;font-weight:700;line-height:va
 .codeblk{font-family:var(--font-mono);font-size:11px;line-height:1.55;color:var(--ink-700);background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-xs);padding:10px 12px;white-space:pre;overflow-x:auto}
 .codeblk b{color:var(--accent-deep);font-weight:700}
 
-/* ── Approach ── */
+/* ── Approach page (/approach/) ──
+   Purpose, vision and mission read as ledger rows: the label and its question on
+   the left, the statement in the display face on the right, a hairline between. */
+.big-picture{margin-top:32px;border-top:1px solid var(--border)}
+.bp-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 40px;padding:28px 0;border-bottom:1px solid var(--border)}
+.bp-row dt{display:flex;flex-direction:column;gap:4px}
+.bp-ask{font-size:14px;color:var(--text-muted)}
+.bp-row dd{margin:0}
+.bp-statement{font-family:var(--font-display);font-size:24px;font-weight:700;line-height:var(--leading-snug);letter-spacing:var(--tracking-tight);color:var(--green-800);max-width:var(--web-wrap)}
+.bp-detail{font-size:15px;color:var(--ink-700);margin-top:8px;max-width:var(--web-wrap)}
 .principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:28px}
 .principles p{font-size:15px;color:var(--ink-700)}
 
@@ -319,6 +331,8 @@ button:disabled{opacity:.6;cursor:default}
   .fact:nth-child(3){border-left:none}
   .fact:nth-child(n+3){border-top:1px solid var(--border)}
   .principles{grid-template-columns:minmax(0,1fr);gap:24px}
+  .bp-row{grid-template-columns:minmax(0,1fr);padding:24px 0}
+  .bp-statement{font-size:20px}
   /* The nav folds into the Menu panel; the button stays as the one persistent action. */
   .site-nav{display:none}
   .nav-mobile{display:block}

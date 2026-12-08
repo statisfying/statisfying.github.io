@@ -27,10 +27,13 @@ nav: dataferry
 
 <link rel="stylesheet" href="styles.css">
 <script>
-  // HappyStats moved from the home page to /happystats/. Old links to its
-  // sections still land in the right place.
+  // HappyStats moved from the home page to /happystats/, and the approach
+  // section to /approach/. Old links to those sections still land in the
+  // right place.
   if (['#what', '#how'].includes(window.location.hash)) {
     window.location.replace('happystats/' + window.location.hash);
+  } else if (window.location.hash === '#approach') {
+    window.location.replace('approach/#principles');
   }
 </script>
 </head>
@@ -132,27 +135,6 @@ nav: dataferry
       <p class="eyebrow">DataFerry Payments (working name) &middot; for Oracle NetSuite</p>
       <h2>Payments and the ledger, kept in step.</h2>
       <p class="section-lede">In development. A connector for Oracle NetSuite accounts that works with Stripe, covering customers, invoice collection, payments, refunds and payout reconciliation, where you choose which system owns each record and which way each one syncs. It is being built and tested against simulated accounts and a NetSuite sandbox account. There is no release date yet.</p>
-    </div>
-  </section>
-
-  <section class="block" id="approach">
-    <div class="wrap">
-      <p class="eyebrow">Approach</p>
-      <h2>Our approach to building.</h2>
-      <div class="principles">
-        <div>
-          <h3>Build together, don't reinvent alone.</h3>
-          <p>Accountants solving the same problem separately is wasted effort. Shared, open-core tools get better faster.</p>
-        </div>
-        <div>
-          <h3>For growing businesses.</h3>
-          <p>Start-ups, scale-ups and SMEs need something simpler than the platforms multinationals have the budget for.</p>
-        </div>
-        <div>
-          <h3>Built LLM-first.</h3>
-          <p>Every tool can be driven by an LLM as directly as by a person, with any frontier model rather than one provider.</p>
-        </div>
-      </div>
     </div>
   </section>
 

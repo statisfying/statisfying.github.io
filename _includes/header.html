@@ -8,8 +8,8 @@
     interest: happystats               pre-selects that product on the contact form
 
   Links are written from the site root, so the same copy works at any depth.
-  The one exception is the home page, whose own sections (#approach, #contact)
-  are linked by fragment alone: a root link would reload the page when it was
+  The one exception is the home page, whose own contact section is linked by
+  fragment alone: a root link would reload the page when it was
   opened with ?interest=, losing the form's selection and anything typed.
   The two menus are <details> elements: they open and close with no script.
   assets/site-nav.js only adds closing on Escape or a click elsewhere.
@@ -29,7 +29,7 @@
           <a href="/happystats/"{% if page.nav == "happystats" %} aria-current="page"{% endif %}><b>HappyStats</b><span>From trial balance to filing-ready iXBRL.</span></a>
         </div>
       </details>
-      <a href="{{ home }}#approach">Our approach</a>
+      <a href="/approach/"{% if page.url == "/approach/" %} aria-current="page"{% endif %}>Our approach</a>
       <a href="{{ contact_href }}">Contact</a>
     </nav>
     <a class="btn btn-primary btn-sm header-cta" href="{{ contact_href }}"><span class="cta-long">Request early access</span><span class="cta-short">Early access</span></a>
@@ -40,7 +40,7 @@
         <a href="/"{% if page.nav == "dataferry" %} aria-current="page"{% endif %}>DataFerry</a>
         <a href="/happystats/"{% if page.nav == "happystats" %} aria-current="page"{% endif %}>HappyStats</a>
         <p class="nav-group">statisfying</p>
-        <a href="{{ home }}#approach">Our approach</a>
+        <a href="/approach/"{% if page.url == "/approach/" %} aria-current="page"{% endif %}>Our approach</a>
         <a href="{{ contact_href }}">Contact</a>
       </nav>
     </details>

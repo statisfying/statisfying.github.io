@@ -1,0 +1,100 @@
+# Checks the site on every pull request to main, and again after each push to
+# main, so a broken include, link or image shows up here before it goes live.
+#
+# Two jobs, so the pull request shows which kind of problem it is:
+#   house-style      no em dashes in the site's own pages, styles and notes
+#   build-and-proof  build with Jekyll as GitHub Pages does, then check links,
+#                    anchors, images and alt text in the built pages
+#
+# Actions are pinned to a commit, with the version alongside, so an upstream
+# change cannot alter this check without a pull request here.
+
+name: Site check
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A newer push to the same branch makes an older run pointless.
+concurrency:
+  group: site-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  house-style:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: No em dashes
+        # Mark's rule: never use an em dash. Catches the character itself and
+        # its HTML entities, which show up as one on the page. happysync/ is
+        # left out: it is generated in another repository and copied as is.
+        run: |
+          pattern=$'\xe2\x80\x94''|&mdash;|&#0*8212;|&#[xX]0*2014;'
+          status=0
+          git grep -n -I -E -e "$pattern" -- '*.html' '*.css' '*.md' ':!happysync/' > "$RUNNER_TEMP/hits.txt" || status=$?
+          if [ "$status" -eq 1 ]; then
+            echo "No em dashes found."
+            exit 0
+          elif [ "$status" -ne 0 ]; then
+            exit "$status"
+          fi
+          cat "$RUNNER_TEMP/hits.txt"
+          # One annotation per hit, so each shows on its line in the pull request.
+          awk -F: '{ print "::error file=" $1 ",line=" $2 "::Em dash. Use a colon, comma, brackets or a full stop instead." }' "$RUNNER_TEMP/hits.txt"
+          exit 1
+
+  build-and-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      # Pages builds in production mode and looks up the repo's own details.
+      JEKYLL_ENV: production
+      PAGES_REPO_NWO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Write the Gemfile
+        # The repo commits no Gemfile (Pages does not need one), so the job
+        # writes its own. _config.yml already keeps Gemfile, Gemfile.lock and
+        # vendor/ out of the built site.
+        # Versions match what GitHub Pages runs (https://pages.github.com/versions.json):
+        # github-pages 232, which brings Jekyll 3.10 and the Pages plugins.
+        # Raise them when Pages does.
+        run: |
+          cat > Gemfile <<'EOF'
+          source "https://rubygems.org"
+          gem "github-pages", "232", group: :jekyll_plugins
+          gem "html-proofer", "5.2.3"
+          EOF
+
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
+        with:
+          ruby-version: "3.3" # Pages runs 3.3.4
+          bundler-cache: true
+
+      - name: Build the site
+        # A missing include or broken Liquid stops the build. Pages itself
+        # only warns about bad front matter, so ask Jekyll to stop on it too.
+        run: bundle exec jekyll build --strict_front_matter --trace
+
+      - name: Check links, anchors and images
+        # Internal links and #anchors must point at something that exists;
+        # images must exist and have alt text (alt="" is fine for decoration).
+        # Links to https://statisfying.com/ are checked as internal ones.
+        # Other sites are not checked: they come and go, and would make this
+        # fail for reasons that have nothing to do with the change.
+        # happysync/ is generated in another repository and copied as is,
+        # so links into it are checked but its own pages are not.
+        run: >
+          bundle exec htmlproofer ./_site
+          --disable-external
+          --ignore-files '/\/happysync\//'
+          --swap-urls '^https\://statisfying\.com/:/'

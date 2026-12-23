@@ -35,31 +35,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: No em dashes
-        # Mark's rule: never use an em dash. Catches the character itself and
-        # its HTML entities, which show up as one on the page. happysync/ is
-        # left out: it is generated in another repository and copied as is.
-        # So are the .txt files in any assets/fonts/ folder: they are the
-        # fonts' licences, which are other people's words.
-        run: |
-          pattern=$'\xe2\x80\x94''|&mdash;|&#0*8212;|&#[xX]0*2014;'
-          status=0
-          git grep -n -I -E -e "$pattern" -- '*.html' '*.css' '*.md' '*.txt' ':!happysync/' ':(exclude,glob)**/assets/fonts/*.txt' > "$RUNNER_TEMP/hits.txt" || status=$?
-          if [ "$status" -eq 1 ]; then
-            echo "No em dashes found."
-            exit 0
-          elif [ "$status" -ne 0 ]; then
-            exit "$status"
-          fi
-          cat "$RUNNER_TEMP/hits.txt"
-          # One annotation per hit, so each shows on its line in the pull request.
-          awk -F: '{ print "::error file=" $1 ",line=" $2 "::Em dash. Use a colon, comma, brackets or a full stop instead." }' "$RUNNER_TEMP/hits.txt"
-          exit 1
+        # The rule and what it covers are in the script, which the commit hook
+        # also runs.
+        run: sh .github/scripts/no_em_dashes.sh
 
       - name: Markdown copies match their pages
         # markdown/*.md and llms-full.txt are generated from the pages and
         # committed, because GitHub Pages cannot generate them itself. This
-        # generates them again and compares. If it fails, run the same command
-        # without --check and commit what it writes.
+        # generates them again and compares. The hook in .githooks/ normally
+        # keeps them up to date; this catches commits made without it. If it
+        # fails, run the same command without --check and commit the result.
         # always(): report this even when the em dash check has failed.
         if: always()
         run: python3 .github/scripts/markdown_pages.py --check

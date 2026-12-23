@@ -7,8 +7,9 @@ what it writes:
 
     python3 .github/scripts/markdown_pages.py
 
-The pull request check runs the same command with --check, which writes nothing
-and fails if a copy no longer matches its page.
+The commit hook in .githooks/ does this for you once it is switched on. The pull
+request check runs the same command with --check, which writes nothing and fails
+if a copy no longer matches its page.
 
 To add a page:
   1. add a line to PAGES below;
@@ -291,12 +292,17 @@ def front_matter(source):
 
 
 def convert(page, copy):
-    """The page's title, its address and its content as Markdown."""
-    source = front_matter((ROOT / page).read_text(encoding="utf-8"))[1]
-    url = urljoin(SITE, re.sub(r"index\.html$", "", page))
+    source = (ROOT / page).read_text(encoding="utf-8")
     link = f'<link rel="alternate" type="text/markdown" href="/{copy}">'
     if link not in source:
         raise PageError(f"add this line to its head: {link}")
+    return page_text(source, page)
+
+
+def page_text(source, page):
+    """The page's title, its address and its content as Markdown."""
+    source = front_matter(source)[1]
+    url = urljoin(SITE, re.sub(r"index\.html$", "", page))
     # Jekyll fills in the shared parts later; nothing in <main> may depend on it.
     main = re.search(r"<main\b.*</main>", source, re.S)
     if not main:

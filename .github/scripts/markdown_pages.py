@@ -135,6 +135,21 @@ def skipped(node):
     )
 
 
+def wrap(before, text, after):
+    """Put markers round text, leaving a space at either edge outside them."""
+    words = text.strip()
+    left, right = " " * text.startswith(" "), " " * text.endswith(" ")
+    return f"{left}{before}{words}{after}{right}"
+
+
+def literal(text):
+    """Text that begins a block, escaped where Markdown would read its first
+    characters as a heading, quotation, list, rule or code fence."""
+    text = text.strip()
+    text = re.sub(r"^(?=#{1,6}(?: |$)|>|[-+](?: |$)|-[- ]*$|~~~)", r"\\", text)
+    return re.sub(r"^(\d{1,9})(?=[.)](?: |$))", r"\1\\", text)
+
+
 class Converter:
     def __init__(self, url):
         self.url = url
@@ -160,23 +175,23 @@ class Converter:
         if node.tag == "br":
             return " "
         if node.tag == "code" or node.classes & {"qname", "chip"}:
-            code = squash(node.text()).strip()
+            code = squash(node.text())
             if "`" in code:
                 raise PageError(f"backtick inside code: {code}")
-            return f"`{code}`"
+            return wrap("`", code, "`")
         text = self.inline(node)
         if node.tag == "span" and "sub" in node.classes:
-            return f" ({text.strip()})"
+            return " " + wrap("(", text, ")")
         if node.tag in {"b", "strong"}:
-            return f"**{text.strip()}**"
+            return wrap("**", text, "**")
         if node.tag in {"em", "i"}:
-            return f"*{text.strip()}*"
+            return wrap("*", text, "*")
         if node.tag == "a":
             href = node.attrs.get("href", "")
             # A button that only scrolls down this page is navigation.
             if "btn-secondary" in node.classes and href.startswith("#"):
                 return ""
-            return f"[{text.strip()}]({urljoin(self.url, href)})"
+            return wrap("[", text, f"]({urljoin(self.url, href)})")
         return text
 
     def phrase(self, node):
@@ -250,7 +265,7 @@ class Converter:
             return
         if tag == "p" and "eyebrow" in node.classes:
             self.flush()
-            self.eyebrow = self.inline(node).strip()
+            self.eyebrow = literal(self.inline(node))
             return
         if tag == "p" and "trace-n" in node.classes:
             self.flush()
@@ -265,13 +280,17 @@ class Converter:
 
         self.flush()
         if tag == "p" or "window-bar" in node.classes or tag == "a":
-            self.add(self.inline_tag(node) if tag == "a" else self.inline(node))
+            self.add(literal(self.inline_tag(node) if tag == "a" else self.inline(node)))
         elif "fact" in node.classes:
-            self.list_item("- ", self.phrase(node))
+            self.list_item("- ", literal(self.phrase(node)))
         elif tag in {"ul", "ol"}:
             items = self.elements(node, {"li"})
+            if tag == "ol" and (
+                node.attrs.keys() & {"start", "reversed", "type"} or any("value" in i.attrs for i in items)
+            ):
+                raise PageError("an <ol> with its own numbering, which the copy would show as 1, 2, 3")
             lines = [
-                (f"{n}. " if tag == "ol" else "- ") + self.inline(item).strip()
+                (f"{n}. " if tag == "ol" else "- ") + literal(self.inline(item))
                 for n, item in enumerate(items, 1)
             ]
             self.add("\n".join(lines))
@@ -323,7 +342,7 @@ class Converter:
                     if next(value.find_all("p"), None):
                         self.walk(value)
                     else:
-                        self.add(self.inline(value))
+                        self.add(literal(self.inline(value)))
                     self.flush()
             else:
                 text = "; ".join(self.inline(value).strip() for value in values)
@@ -333,7 +352,7 @@ class Converter:
         lines = []
         for part in self.elements(node, {"caption", "thead", "tbody", "tfoot", "tr"}):
             if part.tag == "caption":
-                self.add(self.inline(part))
+                self.add(literal(self.inline(part)))
             else:
                 lines += [part] if part.tag == "tr" else self.elements(part, {"tr"})
         rows = [
@@ -408,7 +427,7 @@ def company_lines():
     """The company details and trademark notice, from the shared footer."""
     source = (ROOT / "_includes/footer.html").read_text(encoding="utf-8")
     lines = [
-        Converter(SITE).inline(p).strip()
+        literal(Converter(SITE).inline(p))
         for p in Tree(re.sub(r"\{%.*?%\}", "", source, flags=re.S)).root.find_all("p")
         if p.classes & {"footer-company", "tm-notice"}
     ]

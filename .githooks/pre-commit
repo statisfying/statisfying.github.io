@@ -4,8 +4,8 @@
     git config core.hooksPath .githooks
 
   1. Stops the commit if there is an em dash.
-  2. Moves a page's last_modified_at to today when its text has changed, unless
-     the commit already sets that date. The sitemap uses it.
+  2. Moves a page's last_modified_at to today when its text has changed, forms
+     included, unless the commit already sets that date. The sitemap uses it.
   3. Refreshes the Markdown copies and llms-full.txt from the pages, and adds
      them to the commit.
   4. Prints a reminder, without stopping, about facts written by hand elsewhere.
@@ -43,6 +43,13 @@ def stage(path, content):
     git("update-index", "--add", "--cacheinfo", f"100644,{blob},{path}")
 
 
+def unedited(path, staged):
+    """Whether a file in the working folder is as it was staged, or absent from both."""
+    if not path.exists() or not staged.exists():
+        return path.exists() == staged.exists()
+    return path.read_bytes() == staged.read_bytes()
+
+
 def main():
     if subprocess.run(["sh", ".github/scripts/no_em_dashes.sh"], stdout=subprocess.PIPE).returncode:
         subprocess.run(["sh", ".github/scripts/no_em_dashes.sh"], stdout=sys.stderr)
@@ -60,7 +67,7 @@ def main():
         sys.path.insert(0, str(copy / ".github/scripts"))
         import markdown_pages as pages
 
-        updates, dated, changed = {}, [], []
+        updates, dated, changed = {}, {}, []
         try:
             for page, _ in pages.PAGES:
                 before = committed(page) if page in staged else None
@@ -68,7 +75,7 @@ def main():
                     continue
                 now = (copy / page).read_text(encoding="utf-8")
                 try:
-                    same = pages.page_text(before, page) == pages.page_text(now, page)
+                    same = pages.visible_text(before) == pages.visible_text(now)
                 except pages.PageError:
                     same = False
                 if same:
@@ -79,13 +86,27 @@ def main():
                 if old and new and old.group() == new.group() != line:
                     updates[page] = DATE.sub(line, now, count=1)
                     (copy / page).write_text(updates[page], encoding="utf-8")
-                    dated.append(page)
+                    dated[page] = old.group()
             for name, content in pages.outputs().items():
                 path = copy / name
                 if not path.exists() or path.read_text(encoding="utf-8") != content:
                     updates[name] = content
         except pages.PageError as error:
             sys.exit(f"Commit stopped. The Markdown copies cannot be made: {error}")
+
+        # The copies in the working folder follow the pages in the working folder,
+        # which may hold edits left out of this commit.
+        pages.ROOT = root
+        try:
+            working = pages.outputs()
+        except Exception:
+            # Something there is unfinished, missing or unreadable. It is not in
+            # this commit, so it must not stop it. Leave any copy with edits alone.
+            working = {
+                name: content
+                for name, content in updates.items()
+                if name not in dated and unedited(root / name, copy / name)
+            }
 
     # "git commit <file>" uses a throwaway list of changes that cannot take more.
     if updates and Path(os.environ.get("GIT_INDEX_FILE", "")).name.startswith("next-index"):
@@ -98,10 +119,15 @@ def main():
         stage(name, content)
         path = root / name
         if name in dated:
-            # Keep any edits that were left out of this commit.
-            content = DATE.sub(f"last_modified_at: {today}", path.read_text(encoding="utf-8"), count=1)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(content, encoding="utf-8")
+            # Change only the date, and only if it has not been changed there too.
+            if path.exists():
+                text = path.read_text(encoding="utf-8")
+                line = DATE.search(text)
+                if line and line.group() == dated[name]:
+                    path.write_text(DATE.sub(f"last_modified_at: {today}", text, count=1), encoding="utf-8")
+        elif name in working:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(working[name], encoding="utf-8")
         print(f"Updated and added to this commit: {name}", file=sys.stderr)
 
     if changed and not {"llms.txt", "_includes/structured-data.html"} & set(staged):

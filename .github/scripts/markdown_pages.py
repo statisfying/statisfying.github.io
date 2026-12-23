@@ -20,9 +20,10 @@ A page with last_modified_at in its front matter (so in the sitemap) that is not
 in PAGES is an error, so a new page cannot be forgotten.
 
 What is copied: everything inside <main>, plus the company and trademark lines
-from the shared footer. Left out: the header, forms, images, scripts, and the
-decorative parts listed in SKIP_CLASSES. An HTML tag the script does not know is
-an error rather than being dropped quietly.
+from the shared footer. Left out: the header, forms, images, scripts, anything
+marked aria-hidden, buttons that only scroll down the page, and the decorative
+parts listed in SKIP_CLASSES. A tag the script does not know, or text somewhere
+it does not expect, is an error rather than being dropped quietly.
 
 Needs only Python 3.9 or later, with nothing to install.
 """
@@ -59,6 +60,12 @@ SKIP_TAGS = {"script", "style", "img", "svg", "hr"}
 HEADINGS = {"h1", "h2", "h3", "h4", "h5"}
 CONTAINERS = {"main", "div", "section", "article", "footer"}
 INLINE = {"a", "b", "strong", "em", "i", "code", "span", "sup", "sub", "br"}
+
+# Tags whose text stands apart from the text around it, for visible_text().
+SEPARATE = CONTAINERS | HEADINGS | {
+    "br", "button", "caption", "dd", "dl", "dt", "form", "li", "ol", "option", "p", "pre",
+    "select", "table", "tbody", "td", "textarea", "tfoot", "th", "thead", "tr", "ul",
+}
 
 
 class PageError(Exception):
@@ -172,7 +179,40 @@ class Converter:
             return f"[{text.strip()}]({urljoin(self.url, href)})"
         return text
 
+    def phrase(self, node):
+        """A line made of labelled parts: "<b>Name</b><span>text</span>" is "Name: text"."""
+        children = [c for c in node.children if isinstance(c, str) or not skipped(c)]
+        parts = [c for c in children if isinstance(c, Node)]
+        labels = parts[1:] if parts and node.tag != "dt" and parts[0].tag in {"b", "strong"} else parts
+        if any(isinstance(c, str) and c.strip() for c in children) or any(
+            part.tag != "span" or "sub" in part.classes for part in labels
+        ):
+            # Ordinary text with elements in it. Keep neighbouring parts apart.
+            spaced = Node(node.tag)
+            for child in children:
+                last = spaced.children[-1] if spaced.children else ""
+                if isinstance(child, Node) and isinstance(last, Node):
+                    spaced.children.append(" ")
+                spaced.children.append(child)
+            return self.inline(spaced).strip()
+        texts = [self.inline_tag(part).strip() for part in parts]
+        return ": ".join(text for text in texts if text)
+
     # Blocks.
+
+    def elements(self, node, allowed):
+        """The elements directly inside a list or table. Anything else is an error,
+        so that nothing on the page is left out of the copy unnoticed."""
+        found = []
+        for child in node.children:
+            if isinstance(child, str):
+                if child.strip():
+                    raise PageError(f"loose text inside <{node.tag}>: {child.strip()[:60]!r}")
+            elif child.tag not in allowed and child.tag not in SKIP_TAGS:
+                raise PageError(f"<{child.tag}> directly inside <{node.tag}>")
+            elif not skipped(child):
+                found.append(child)
+        return found
 
     def add(self, text):
         text = text.strip()
@@ -214,7 +254,10 @@ class Converter:
             return
         if tag == "p" and "trace-n" in node.classes:
             self.flush()
-            self.number = str(int(node.text()))
+            number = node.text().strip()
+            if not number.isdecimal():
+                raise PageError(f"a step number that is not a number: {number!r}")
+            self.number = str(int(number))
             return
         if tag in CONTAINERS and "fact" not in node.classes and "window-bar" not in node.classes:
             self.walk(node)
@@ -224,10 +267,9 @@ class Converter:
         if tag == "p" or "window-bar" in node.classes or tag == "a":
             self.add(self.inline_tag(node) if tag == "a" else self.inline(node))
         elif "fact" in node.classes:
-            parts = [self.inline_tag(c).strip() for c in node.children if isinstance(c, Node)]
-            self.list_item("- ", ": ".join(parts))
+            self.list_item("- ", self.phrase(node))
         elif tag in {"ul", "ol"}:
-            items = [c for c in node.children if isinstance(c, Node)]
+            items = self.elements(node, {"li"})
             lines = [
                 (f"{n}. " if tag == "ol" else "- ") + self.inline(item).strip()
                 for n, item in enumerate(items, 1)
@@ -254,30 +296,52 @@ class Converter:
     def definitions(self, node):
         """Short values make a list; values with their own paragraphs, headings."""
         level = self.level + 1
-        rows = [(r, d) for r in node.children if isinstance(r, Node) for d in r.find_all("dd")]
-        for row, value in rows:
-            term = next(row.find_all("dt"))
-            spans = [self.inline(s).strip() for s in term.find_all("span")]
-            name = ": ".join(spans) if spans else self.inline(term).strip()
-            if next(value.find_all("p"), None):
-                self.heading(level, name)
-                self.walk(value)
+        # A <div> may wrap each group of terms and values, or there may be none.
+        entries = []
+        for child in self.elements(node, {"div", "dt", "dd"}):
+            entries += self.elements(child, {"dt", "dd"}) if child.tag == "div" else [child]
+        groups = []
+        for entry in entries:
+            if entry.tag == "dt":
+                if not groups or groups[-1][1]:
+                    groups.append(([], []))
+                groups[-1][0].append(entry)
+            elif groups:
+                groups[-1][1].append(entry)
             else:
-                self.list_item("- ", f"**{name}**: {self.inline(value).strip()}")
+                raise PageError("a <dd> with no <dt> before it")
+        for terms, values in groups:
+            # The name is printed in bold or as a heading, so bold inside it goes,
+            # but not asterisks inside code.
+            name = " / ".join(self.phrase(term) for term in terms)
+            name = re.sub(r"(`[^`]*`)|\*\*", lambda match: match[1] or "", name)
+            if not values:
+                raise PageError(f"no <dd> for the term {name!r}")
+            if any(next(value.find_all("p"), None) for value in values):
+                self.heading(level, name)
+                for value in values:
+                    if next(value.find_all("p"), None):
+                        self.walk(value)
+                    else:
+                        self.add(self.inline(value))
+                    self.flush()
+            else:
+                text = "; ".join(self.inline(value).strip() for value in values)
+                self.list_item("- ", f"**{name}**: {text}")
 
     def table(self, node):
-        for caption in node.find_all("caption"):
-            self.add(self.inline(caption))
+        lines = []
+        for part in self.elements(node, {"caption", "thead", "tbody", "tfoot", "tr"}):
+            if part.tag == "caption":
+                self.add(self.inline(part))
+            else:
+                lines += [part] if part.tag == "tr" else self.elements(part, {"tr"})
         rows = [
-            [
-                self.inline(cell).strip().replace("|", "\\|")
-                for cell in row.children
-                if isinstance(cell, Node)
-            ]
-            for row in node.find_all("tr")
+            [self.inline(cell).strip().replace("|", "\\|") for cell in self.elements(line, {"td", "th"})]
+            for line in lines
         ]
         if len({len(row) for row in rows}) != 1:
-            raise PageError(f"table rows differ in length, starting {rows[0]}")
+            raise PageError(f"a table with no rows, or rows of different lengths: {rows[:1]}")
         rows.insert(1, ["---"] * len(rows[0]))
         self.add("\n".join("| " + " | ".join(row) + " |" for row in rows))
 
@@ -310,8 +374,34 @@ def page_text(source, page):
         raise PageError("no <main> element")
     if re.search(r"\{%|\{\{", main.group()):
         raise PageError("Liquid tags inside <main>, which this script cannot fill in")
-    title = squash(next(Tree(source).root.find_all("title")).text()).strip()
+    title = next(Tree(source).root.find_all("title"), None)
+    if not title:
+        raise PageError("no <title> element")
+    title = squash(title.text()).strip()
     return title, url, Converter(url).result(Tree(main.group()).root)
+
+
+def visible_text(source):
+    """The page's title and every word inside <main>, forms included.
+
+    The commit hook compares this to decide whether a page's text has changed.
+    Attributes, styling, pictures and the layout of the HTML make no difference.
+    """
+
+    def words(node):
+        if isinstance(node, str):
+            return node
+        if node.tag in {"script", "style", "template", "svg"} or node.attrs.get("aria-hidden") == "true":
+            return ""
+        text = "".join(words(child) for child in node.children)
+        return f" {text} " if node.tag in SEPARATE else text
+
+    main = re.search(r"<main\b.*</main>", source, re.S)
+    if not main:
+        raise PageError("no <main> element")
+    title = re.search(r"<title>.*?</title>", source, re.S)
+    text = words(Tree(title.group() if title else "").root) + words(Tree(main.group()).root)
+    return squash(text).strip()
 
 
 def company_lines():

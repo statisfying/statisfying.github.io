@@ -1,27 +1,21 @@
+---
+---
 <?xml version="1.0" encoding="UTF-8"?>
+{%- comment -%}
+  Lists every page whose front matter has last_modified_at, and takes the date
+  from there. Change that date when a page's own content changes, not for a
+  header, footer or styling edit. GitHub Pages cannot read dates from git, and
+  using the build date would claim every page changed on every push.
+  A page without the date (404.html, the sign-in return pages) is left out.
+{%- endcomment %}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- assign listed = site.pages | sort: "url" -%}
+{%- for p in listed -%}
+{%- if p.last_modified_at %}
   <url>
-    <loc>https://statisfying.com/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <loc>https://statisfying.com{{ p.url }}</loc>
+    <lastmod>{{ p.last_modified_at | date: "%Y-%m-%d" }}</lastmod>
   </url>
-  <url>
-    <loc>https://statisfying.com/happystats/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://statisfying.com/approach/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://statisfying.com/privacy/</loc>
-    <lastmod>2026-10-26</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
+{%- endif -%}
+{%- endfor %}
 </urlset>

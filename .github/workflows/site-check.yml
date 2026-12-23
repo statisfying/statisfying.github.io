@@ -39,7 +39,7 @@ jobs:
         run: |
           pattern=$'\xe2\x80\x94''|&mdash;|&#0*8212;|&#[xX]0*2014;'
           status=0
-          git grep -n -I -E -e "$pattern" -- '*.html' '*.css' '*.md' ':!happysync/' > "$RUNNER_TEMP/hits.txt" || status=$?
+          git grep -n -I -E -e "$pattern" -- '*.html' '*.css' '*.md' llms.txt ':!happysync/' > "$RUNNER_TEMP/hits.txt" || status=$?
           if [ "$status" -eq 1 ]; then
             echo "No em dashes found."
             exit 0

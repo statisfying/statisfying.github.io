@@ -7,13 +7,14 @@ Status of each product:
 - DataFerry GL: in testing, not yet released. Early access by request.
 - DataFerry Payments (working name): in development. No release date yet.
 - HappyStats: early access by request.
+- Pricing is not yet announced for any product.
 
 Points that are easy to get wrong:
 
 - DataFerry GL runs on Microsoft Windows only (Windows 10 22H2 and Windows 11), with Microsoft Excel 2016, 2019, 2021, 2024 or Microsoft 365. A Mac version is not currently planned.
 - DataFerry GL is for Oracle NetSuite OneWorld accounts. Writing journals and budgets back to NetSuite is built but still in testing, and is not part of early access.
 - HappyStats supports FRS 101, FRS 102 including Section 1A, FRS 105 and UK-adopted IFRS, for a single company or a group.
-- HappyStats runs on the user's own machine. Client data does not pass through statisfying. It does go to Companies House when the user files, to the Companies House validator if the user turns that on, and to a cloud AI provider if the user drives HappyStats with one.
+- HappyStats is a web app that runs on the user's own machine, on any operating system. Client data does not pass through statisfying. It does go to Companies House when the user files, to the Companies House validator if the user turns that on, and to a cloud AI provider if the user drives HappyStats with one.
 - The company names and figures in the product screens and worked examples on the site are illustrative, not a real company's.
 - DataFerry is not endorsed by Oracle, Microsoft or Stripe.
 

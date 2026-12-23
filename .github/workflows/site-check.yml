@@ -5,7 +5,8 @@
 #   house-style      no em dashes in the site's own pages, styles and notes, and
 #                    the Markdown copies of the pages are up to date
 #   build-and-proof  build with Jekyll as GitHub Pages does, then check links,
-#                    anchors, images and alt text in the built pages
+#                    anchors, images and alt text in the built pages, links in
+#                    the text files written for AI tools, and structured data
 #
 # Actions are pinned to a commit, with the version alongside, so an upstream
 # change cannot alter this check without a pull request here.
@@ -37,10 +38,12 @@ jobs:
         # Mark's rule: never use an em dash. Catches the character itself and
         # its HTML entities, which show up as one on the page. happysync/ is
         # left out: it is generated in another repository and copied as is.
+        # So are the .txt files in any assets/fonts/ folder: they are the
+        # fonts' licences, which are other people's words.
         run: |
           pattern=$'\xe2\x80\x94''|&mdash;|&#0*8212;|&#[xX]0*2014;'
           status=0
-          git grep -n -I -E -e "$pattern" -- '*.html' '*.css' '*.md' llms.txt llms-full.txt ':!happysync/' > "$RUNNER_TEMP/hits.txt" || status=$?
+          git grep -n -I -E -e "$pattern" -- '*.html' '*.css' '*.md' '*.txt' ':!happysync/' ':(exclude,glob)**/assets/fonts/*.txt' > "$RUNNER_TEMP/hits.txt" || status=$?
           if [ "$status" -eq 1 ]; then
             echo "No em dashes found."
             exit 0
@@ -91,6 +94,7 @@ jobs:
           bundler-cache: true
 
       - name: Build the site
+        id: build
         # A missing include or broken Liquid stops the build. Pages itself
         # only warns about bad front matter, so ask Jekyll to stop on it too.
         run: bundle exec jekyll build --strict_front_matter --trace
@@ -108,3 +112,12 @@ jobs:
           --disable-external
           --ignore-files '/\/happysync\//'
           --swap-urls '^https\://statisfying\.com/:/'
+
+      - name: Check the text files and structured data
+        # html-proofer reads only web pages. This covers links and #anchors in
+        # llms.txt and the Markdown copies, that those files are published
+        # exactly as written, and that every JSON-LD block parses and describes
+        # what it should. The script says how to add a page.
+        # always(): report this too when only the link check above has failed.
+        if: always() && steps.build.outcome == 'success'
+        run: python3 .github/scripts/check_built_site.py _site

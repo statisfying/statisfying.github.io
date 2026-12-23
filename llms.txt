@@ -24,6 +24,7 @@ Points that are easy to get wrong:
 
 ## Company
 
+- [About](https://statisfying.com/about/): who Statisfying Ltd is and who it serves, each product's status, and the company's registered details
 - [Our approach](https://statisfying.com/approach/): purpose, vision, mission and principles
 - [Contact and early access](https://statisfying.com/#contact): the enquiry form for all products
 - [Privacy notice](https://statisfying.com/privacy/): what personal data the site collects, and the company's registered details

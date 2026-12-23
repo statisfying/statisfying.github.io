@@ -3,7 +3,8 @@
   engines and AI tools. Nothing here shows on the page.
 
   Every page carries the company. The product pages add their own products,
-  chosen by the same nav value the header uses.
+  chosen by the same nav value the header uses. The About page is marked as being
+  about the company.
 
   Say only what the pages themselves say: when a product's status, platforms or
   features change on its page, change them here and in llms.txt too.
@@ -87,6 +88,17 @@
         "iXBRL validation against the taxonomy when Arelle is installed"
       ],
       "publisher": { "@id": "https://statisfying.com/#organization" }
+    }
+{%- elsif page.url == "/about/" -%},
+    {
+      "@type": "AboutPage",
+      "@id": "https://statisfying.com/about/#webpage",
+      "name": "About statisfying",
+      "url": "https://statisfying.com/about/",
+      "inLanguage": "en-GB",
+      "isPartOf": { "@id": "https://statisfying.com/#website" },
+      "about": { "@id": "https://statisfying.com/#organization" },
+      "mainEntity": { "@id": "https://statisfying.com/#organization" }
     }
 {%- endif %}
   ]

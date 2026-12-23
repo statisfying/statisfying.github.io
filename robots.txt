@@ -1,15 +1,15 @@
-# Every crawler is welcome on every page, except those that collect pages to
-# train AI models. Mark's decision, 23 December 2026.
+# Every crawler is welcome on every page, as it was before this file grew.
 #
 # A crawler obeys only the group that names it and ignores the * group
-# completely. So the training crawlers below follow only their own rule.
+# completely. So a rule added under * does not reach the training crawlers
+# below: add it to both groups.
 
 User-agent: *
 Allow: /
 
 # AI training. These names cover collecting pages to train AI models.
-# To allow training again, change the one "Disallow: /" under this list to
-# "Allow: /". Search and AI answers use other names, listed further down.
+# To opt out of training, change the one "Allow: /" under this list to
+# "Disallow: /". Search and AI answers use other names, listed further down.
 #
 #   GPTBot              OpenAI
 #   ClaudeBot           Anthropic
@@ -29,7 +29,7 @@ User-agent: Applebot-Extended
 User-agent: CCBot
 User-agent: meta-externalagent
 User-agent: Amazonbot
-Disallow: /
+Allow: /
 
 # Not in the list above, so they follow the * group:
 #   AI search, which finds and links to pages: OAI-SearchBot, Claude-SearchBot,

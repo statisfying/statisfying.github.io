@@ -27,3 +27,11 @@ Points that are easy to get wrong:
 - [Our approach](https://statisfying.com/approach/): purpose, vision, mission and principles
 - [Contact and early access](https://statisfying.com/#contact): the enquiry form for all products
 - [Privacy notice](https://statisfying.com/privacy/): what personal data the site collects, and the company's registered details
+
+## Markdown versions
+
+- [All the main pages in one file](https://statisfying.com/llms-full.txt)
+- [DataFerry](https://statisfying.com/markdown/home.md)
+- [HappyStats](https://statisfying.com/markdown/happystats.md)
+- [Our approach](https://statisfying.com/markdown/approach.md)
+- [Privacy notice](https://statisfying.com/markdown/privacy.md)

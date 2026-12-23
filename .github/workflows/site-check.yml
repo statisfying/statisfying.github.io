@@ -2,7 +2,8 @@
 # main, so a broken include, link or image shows up here before it goes live.
 #
 # Two jobs, so the pull request shows which kind of problem it is:
-#   house-style      no em dashes in the site's own pages, styles and notes
+#   house-style      no em dashes in the site's own pages, styles and notes, and
+#                    the Markdown copies of the pages are up to date
 #   build-and-proof  build with Jekyll as GitHub Pages does, then check links,
 #                    anchors, images and alt text in the built pages
 #
@@ -39,7 +40,7 @@ jobs:
         run: |
           pattern=$'\xe2\x80\x94''|&mdash;|&#0*8212;|&#[xX]0*2014;'
           status=0
-          git grep -n -I -E -e "$pattern" -- '*.html' '*.css' '*.md' llms.txt ':!happysync/' > "$RUNNER_TEMP/hits.txt" || status=$?
+          git grep -n -I -E -e "$pattern" -- '*.html' '*.css' '*.md' llms.txt llms-full.txt ':!happysync/' > "$RUNNER_TEMP/hits.txt" || status=$?
           if [ "$status" -eq 1 ]; then
             echo "No em dashes found."
             exit 0
@@ -50,6 +51,15 @@ jobs:
           # One annotation per hit, so each shows on its line in the pull request.
           awk -F: '{ print "::error file=" $1 ",line=" $2 "::Em dash. Use a colon, comma, brackets or a full stop instead." }' "$RUNNER_TEMP/hits.txt"
           exit 1
+
+      - name: Markdown copies match their pages
+        # markdown/*.md and llms-full.txt are generated from the pages and
+        # committed, because GitHub Pages cannot generate them itself. This
+        # generates them again and compares. If it fails, run the same command
+        # without --check and commit what it writes.
+        # always(): report this even when the em dash check has failed.
+        if: always()
+        run: python3 .github/scripts/markdown_pages.py --check
 
   build-and-proof:
     runs-on: ubuntu-24.04

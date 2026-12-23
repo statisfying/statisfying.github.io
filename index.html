@@ -1,5 +1,6 @@
 ---
 nav: dataferry
+last_modified_at: 2026-12-22
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -10,6 +11,7 @@ nav: dataferry
 <meta name="description" content="DataFerry is a family of connectors for Oracle NetSuite accounts. DataFerry GL, an add-in that works with Microsoft Excel, puts general ledger figures in your workbook and exports a trial balance HappyStats can read. DataFerry Payments is in development.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://statisfying.com/">
+<link rel="alternate" type="text/markdown" href="/markdown/home.md">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://statisfying.com/">
@@ -26,6 +28,7 @@ nav: dataferry
 <meta name="twitter:description" content="Connectors for Oracle NetSuite accounts. DataFerry GL puts general ledger figures in your workbook; DataFerry Payments is in development.">
 
 <link rel="stylesheet" href="styles.css">
+{% include structured-data.html %}
 <script>
   // HappyStats moved from the home page to /happystats/, and the approach
   // section to /approach/. Old links to those sections still land in the
@@ -107,6 +110,7 @@ nav: dataferry
               <p class="win-title">Income statement, year to date</p>
               <p class="sub">UK Holdings Ltd (Consolidated) &middot; March 2026 &middot; &pound;</p>
               <table class="fig">
+                <caption class="visually-hidden">Illustrative example, not a real company's figures: management pack income statement, UK Holdings Ltd (Consolidated)</caption>
                 <tr><th scope="col">Accounts</th><th scope="col">Actual</th><th scope="col">Budget</th></tr>
                 <tr><td>Revenue &middot; 4000:4999</td><td>(1,284,500)</td><td>(1,250,000)</td></tr>
                 <tr><td>Cost of sales &middot; 5000:5999</td><td>742,310</td><td>725,000</td></tr>

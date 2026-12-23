@@ -1,6 +1,7 @@
 ---
 nav: happystats
 interest: happystats
+last_modified_at: 2026-12-22
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -11,6 +12,7 @@ interest: happystats
 <meta name="description" content="From trial balance to filing-ready iXBRL accounts under UK GAAP or IFRS, single company or group. Runs on your own machine: your data doesn't pass through us.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://statisfying.com/happystats/">
+<link rel="alternate" type="text/markdown" href="/markdown/happystats.md">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://statisfying.com/happystats/">
@@ -27,6 +29,7 @@ interest: happystats
 <meta name="twitter:description" content="From trial balance to filing-ready iXBRL accounts under UK GAAP or IFRS, single company or group. Runs on your own machine: your data doesn't pass through us.">
 
 <link rel="stylesheet" href="../styles.css">
+{% include structured-data.html %}
 </head>
 <body>
 
@@ -68,6 +71,7 @@ interest: happystats
               <p class="win-title">Balance sheet</p>
               <p class="sub">As at 31 March 2026 &middot; &pound;</p>
               <table class="fig">
+                <caption class="visually-hidden">Illustrative example, not a real company's figures: balance sheet, Example Trading Ltd</caption>
                 <tr><th scope="col"><span class="visually-hidden">Line item</span></th><th scope="col">2026</th><th scope="col">2025</th></tr>
                 <tr class="sec"><td>Fixed assets</td><td></td><td></td></tr>
                 <tr><td>Tangible assets</td><td>184,210</td><td>162,904</td></tr>
@@ -129,7 +133,7 @@ interest: happystats
     <div class="wrap">
       <p class="eyebrow">How HappyStats works</p>
       <h2>One figure, from the ledger to the filed tag.</h2>
-      <p class="section-lede">The same four steps every year, followed here on a single number. Tangible assets of 184,210 starts as three accounts in the trial balance and ends as a tagged fact in the iXBRL that Companies House receives. Nothing in between is retyped, and every step is checked against the one before it.</p>
+      <p class="section-lede">The same four steps every year, followed here on a single illustrative number. Tangible assets of 184,210 starts as three accounts in the trial balance and ends as a tagged fact in the iXBRL that Companies House receives. Nothing in between is retyped, and every step is checked against the one before it.</p>
       <div class="trace">
 
         <div class="trace-step">
@@ -140,6 +144,7 @@ interest: happystats
           </div>
           <div class="trace-show">
             <table class="mini">
+              <caption class="visually-hidden">Illustrative example: trial balance accounts</caption>
               <tr><th scope="col">Trial balance</th><th scope="col">&pound;</th></tr>
               <tr><td>0050 Plant and machinery</td><td>142,700</td></tr>
               <tr><td>0060 Motor vehicles</td><td>96,500</td></tr>
@@ -172,6 +177,7 @@ interest: happystats
           </div>
           <div class="trace-show">
             <table class="mini">
+              <caption class="visually-hidden">Illustrative example: fixed assets</caption>
               <tr><th scope="col">Fixed assets</th><th scope="col">2026</th><th scope="col">2025</th></tr>
               <tr><td>Tangible assets</td><td>184,210</td><td>162,904</td></tr>
               <tr><td>Note 8, tangible assets</td><td>184,210</td><td>162,904</td></tr>

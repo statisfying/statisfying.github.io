@@ -1,4 +1,58 @@
+# Every crawler is welcome on every page, as it was before this file grew.
+#
+# A crawler obeys only the group that names it and ignores the * group
+# completely. So a rule added under * does not reach the training crawlers
+# below: add it to both groups.
+
 User-agent: *
 Allow: /
+
+# AI training. These names cover collecting pages to train AI models.
+# To opt out of training, change the one "Allow: /" under this list to
+# "Disallow: /". Search and AI answers use other names, listed further down.
+#
+#   GPTBot              OpenAI
+#   ClaudeBot           Anthropic
+#   Google-Extended     Google. Gemini training, and Gemini answers that look
+#                       things up outside Google Search. Not a crawler: Googlebot
+#                       fetches the page. No effect on Google Search.
+#   Applebot-Extended   Apple. Not a crawler: Applebot fetches the page.
+#   CCBot               Common Crawl. A public archive of the web that anyone
+#                       can use, AI training included.
+#   meta-externalagent  Meta. Also used to index content for its products.
+#   Amazonbot           Amazon. Also used to improve its products generally.
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+User-agent: Amazonbot
+Allow: /
+
+# Not in the list above, so they follow the * group:
+#   AI search, which finds and links to pages: OAI-SearchBot, Claude-SearchBot,
+#   PerplexityBot, Googlebot, Applebot, meta-webindexer, Amzn-SearchBot.
+#   Fetching a page because a person asked: ChatGPT-User, Claude-User,
+#   Perplexity-User, Google-Agent, meta-externalfetcher, Amzn-User.
+#
+# What this file cannot do:
+#   - Stop a fetch a person asked for. OpenAI, Google, Perplexity, Meta and
+#     Amazon say those may ignore robots.txt. Anthropic says its own obey it.
+#   - Control Google's AI Overviews and AI Mode. They belong to Google Search
+#     and have their own setting in Google Search Console.
+#   - Enforce anything. It is a request, and it does not remove copies already
+#     taken or copies of the text held on other sites.
+#
+# Names checked against each provider's documentation, 23 December 2026:
+#   https://developers.openai.com/api/docs/bots
+#   https://support.claude.com/en/articles/8896518
+#   https://developers.google.com/crawling/docs/google-extended
+#   https://docs.perplexity.ai/guides/bots
+#   https://support.apple.com/en-us/119829
+#   https://commoncrawl.org/ccbot
+#   https://developers.facebook.com/docs/sharing/webmasters/web-crawlers
+#   https://developer.amazon.com/amazonbot
 
 Sitemap: https://statisfying.com/sitemap.xml

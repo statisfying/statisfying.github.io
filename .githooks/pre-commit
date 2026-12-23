@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""Runs by itself on every commit. Switch it on once per computer with:
+
+    git config core.hooksPath .githooks
+
+  1. Stops the commit if there is an em dash.
+  2. Moves a page's last_modified_at to today when its text has changed, forms
+     included, unless the commit already sets that date. The sitemap uses it.
+  3. Refreshes the Markdown copies and llms-full.txt from the pages, and adds
+     them to the commit.
+  4. Prints a reminder, without stopping, about facts written by hand elsewhere.
+
+It works on what is being committed, not on edits left out of the commit. The
+pull request check (site-check.yml) covers commits made without this hook.
+"""
+
+import datetime
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+DATE = re.compile(r"^last_modified_at:.*$", re.M)
+
+
+def git(*args, stdin=None):
+    return subprocess.run(
+        ["git", *args], check=True, stdout=subprocess.PIPE, input=stdin
+    ).stdout
+
+
+def committed(path):
+    """The file as it was in the last commit, or None if it is new."""
+    done = subprocess.run(["git", "show", f"HEAD:{path}"], capture_output=True)
+    return done.stdout.decode("utf-8") if done.returncode == 0 else None
+
+
+def stage(path, content):
+    blob = git("hash-object", "-w", "--stdin", stdin=content.encode("utf-8")).decode().strip()
+    git("update-index", "--add", "--cacheinfo", f"100644,{blob},{path}")
+
+
+def unedited(path, staged):
+    """Whether a file in the working folder is as it was staged, or absent from both."""
+    if not path.exists() or not staged.exists():
+        return path.exists() == staged.exists()
+    return path.read_bytes() == staged.read_bytes()
+
+
+def main():
+    if subprocess.run(["sh", ".github/scripts/no_em_dashes.sh"], stdout=subprocess.PIPE).returncode:
+        subprocess.run(["sh", ".github/scripts/no_em_dashes.sh"], stdout=sys.stderr)
+        sys.exit("Commit stopped.")
+
+    root = Path(git("rev-parse", "--show-toplevel").decode().rstrip("\n"))
+    staged = git("diff", "--cached", "--name-only", "-z").decode().split("\0")
+    merging = Path(git("rev-parse", "--git-path", "MERGE_HEAD").decode().strip()).exists()
+    today = datetime.date.today().isoformat()
+
+    with tempfile.TemporaryDirectory() as folder:
+        # A copy of exactly what is being committed.
+        git("checkout-index", "--all", f"--prefix={folder}/")
+        copy = Path(folder)
+        sys.path.insert(0, str(copy / ".github/scripts"))
+        import markdown_pages as pages
+
+        updates, dated, changed = {}, {}, []
+        try:
+            for page, _ in pages.PAGES:
+                before = committed(page) if page in staged else None
+                if before is None or merging:
+                    continue
+                now = (copy / page).read_text(encoding="utf-8")
+                try:
+                    same = pages.visible_text(before) == pages.visible_text(now)
+                except pages.PageError:
+                    same = False
+                if same:
+                    continue
+                changed.append(page)
+                old, new = DATE.search(before), DATE.search(now)
+                line = f"last_modified_at: {today}"
+                if old and new and old.group() == new.group() != line:
+                    updates[page] = DATE.sub(line, now, count=1)
+                    (copy / page).write_text(updates[page], encoding="utf-8")
+                    dated[page] = old.group()
+            for name, content in pages.outputs().items():
+                path = copy / name
+                if not path.exists() or path.read_text(encoding="utf-8") != content:
+                    updates[name] = content
+        except pages.PageError as error:
+            sys.exit(f"Commit stopped. The Markdown copies cannot be made: {error}")
+
+        # The copies in the working folder follow the pages in the working folder,
+        # which may hold edits left out of this commit.
+        pages.ROOT = root
+        try:
+            working = pages.outputs()
+        except Exception:
+            # Something there is unfinished, missing or unreadable. It is not in
+            # this commit, so it must not stop it. Leave any copy with edits alone.
+            working = {
+                name: content
+                for name, content in updates.items()
+                if name not in dated and unedited(root / name, copy / name)
+            }
+
+    # "git commit <file>" uses a throwaway list of changes that cannot take more.
+    if updates and Path(os.environ.get("GIT_INDEX_FILE", "")).name.startswith("next-index"):
+        sys.exit(
+            "Commit stopped. This also needs to update " + ", ".join(updates)
+            + ".\nUse git add for the files you want, then git commit with no file names."
+        )
+
+    for name, content in updates.items():
+        stage(name, content)
+        path = root / name
+        if name in dated:
+            # Change only the date, and only if it has not been changed there too.
+            if path.exists():
+                text = path.read_text(encoding="utf-8")
+                line = DATE.search(text)
+                if line and line.group() == dated[name]:
+                    path.write_text(DATE.sub(f"last_modified_at: {today}", text, count=1), encoding="utf-8")
+        elif name in working:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(working[name], encoding="utf-8")
+        print(f"Updated and added to this commit: {name}", file=sys.stderr)
+
+    if changed and not {"llms.txt", "_includes/structured-data.html"} & set(staged):
+        print(
+            f"Reminder: the text of {', '.join(changed)} changed. If a product's status, platforms or\n"
+            "features changed, llms.txt and _includes/structured-data.html need the same change.",
+            file=sys.stderr,
+        )
+    privacy = "privacy/index.html"
+    if privacy in changed:
+        shown = r'class="updated">([^<]*)<'
+        if re.findall(shown, committed(privacy)) == re.findall(shown, git("show", f":{privacy}").decode("utf-8")):
+            print('Reminder: the privacy notice changed but its "Last updated" line did not.', file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()

@@ -11,7 +11,15 @@
 # then open http://localhost:4000/
 
 exclude:
+  - CLAUDE.md
   - Gemfile
   - Gemfile.lock
   - vendor
   - node_modules
+
+# markdown/*.md are Markdown copies of the pages, for AI tools. They must be
+# served exactly as they are. Left on, this GitHub Pages plugin would also turn
+# each one into an unstyled web page. The copies are generated: see
+# .github/scripts/markdown_pages.py.
+optional_front_matter:
+  enabled: false

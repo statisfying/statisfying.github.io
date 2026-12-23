@@ -1,0 +1,99 @@
+# DataFerry: connectors for Oracle NetSuite accounts
+
+Web page: https://statisfying.com/
+
+## Ledger figures, carried to and from where you work.
+
+DataFerry, from statisfying
+
+DataFerry™ is a family of connectors for Oracle® NetSuite accounts and the tools finance teams already use. Each one is named for the job it does.
+
+[Request early access](https://statisfying.com/#contact)
+
+Built by a practising UK accountant, for the same growing businesses as HappyStats.
+
+- **DataFerry GL**: For Oracle NetSuite. In testing, not yet released
+- **DataFerry Payments**: For Oracle NetSuite. In development
+- **Feeds HappyStats**: A trial balance export its importer reads
+
+### General ledger figures in your workbook, and a trial balance HappyStats can read.
+
+DataFerry GL · for Oracle NetSuite
+
+DataFerry GL is an add-in that works with Microsoft Excel, for Oracle NetSuite OneWorld accounts. It returns general ledger figures into cells, consolidated where you ask for them, and exports a trial balance in one step. It is in live testing against a NetSuite sandbox account and has not been released.
+
+#### A trial balance you can file from.
+
+Export TB writes a trial balance for a subsidiary, a consolidated group or several entities at once, in the layout the HappyStats importer reads, with a Tie-out sheet showing that the extract agrees with the trial balance report in NetSuite.
+
+#### General ledger figures in cells.
+
+`DF.GL`, `DF.BUDGET`, `DF.PERIOD`, `DF.ACCOUNTS` and `DF.INFO` return figures into cells, so a management pack, a variance schedule or a statutory disclosure note refreshes rather than being rebuilt.
+
+#### Consolidated inside your NetSuite account, not by us.
+
+Group figures use the exchange rates held in your NetSuite account, in a script that runs inside that account. Nothing computes a group figure on a vendor's server.
+
+No ledger figure, account name, transaction or NetSuite token leaves your machine except to your NetSuite account.
+
+#### Journals and budgets, written back.
+
+A journal sheet in a documented layout posts to your NetSuite account once, with a pre-flight that refuses an unbalanced sheet, a closed period or an account the subsidiary cannot use before anything is sent. Budget rows upload the same way.
+
+Write-back is built and still in testing. It is not part of early access.
+
+Management pack, March 2026.xlsx
+
+`=DF.GL("4000:4999", "Mar 2026", "UK Holdings Ltd (Consolidated)", "ytd")`
+
+Income statement, year to date
+
+UK Holdings Ltd (Consolidated) · March 2026 · £
+
+Illustrative example, not a real company's figures: management pack income statement, UK Holdings Ltd (Consolidated)
+
+| Accounts | Actual | Budget |
+| --- | --- | --- |
+| Revenue · 4000:4999 | (1,284,500) | (1,250,000) |
+| Cost of sales · 5000:5999 | 742,310 | 725,000 |
+| Gross profit | (542,190) | (525,000) |
+
+Illustrative. The figures are not a real company's. Debits are positive and credits negative, so revenue shows in brackets.
+
+#### Built for the pack you already keep.
+
+1. **Budget beside actual.** `DF.BUDGET` takes the same arguments as `DF.GL`, plus a budget category, so a variance column is just one more formula.
+2. **Period and entity in a cell.** Every function reads its period and subsidiary from a cell. `DF.PERIOD` works out the same period last year, so a pack rolls forward when you change one cell.
+3. **Open in NetSuite.** Select a figure and open the transactions behind it in your NetSuite account, under your own login.
+
+**Runs on Microsoft Windows only.** Works with Microsoft Excel 2016, 2019, 2021, 2024 and Microsoft 365, 32-bit and 64-bit, on Windows 10 22H2 and Windows 11. A Mac version is not currently planned. A workbook still travels: someone without the add-in opens it and sees the figures as they were saved.
+
+### Payments and the ledger, kept in step.
+
+DataFerry Payments (working name) · for Oracle NetSuite
+
+In development. A connector for Oracle NetSuite accounts that works with Stripe, covering customers, invoice collection, payments, refunds and payout reconciliation, where you choose which system owns each record and which way each one syncs. It is being built and tested against simulated accounts and a NetSuite sandbox account. There is no release date yet.
+
+### HappyStats: from trial balance to filing-ready iXBRL.
+
+Also from statisfying
+
+HappyStats prepares statutory accounts under UK GAAP or IFRS, for a single company or a group, and produces the iXBRL that Companies House and HMRC accept. It imports the trial balance DataFerry GL exports.
+
+[About HappyStats](https://statisfying.com/happystats/)
+
+### Request early access to DataFerry.
+
+Get in touch
+
+Early access to DataFerry GL is for finance teams on Oracle NetSuite OneWorld who prepare management or statutory accounts in Excel workbooks. Tell us how your NetSuite account is set up and we will be in touch within two working days. If it is DataFerry Payments or HappyStats you are after, say so below.
+
+We use what you send only to reply to you, and we do not pass it on. Statisfying Ltd is the data controller: the [privacy notice](https://statisfying.com/privacy/) says what that means in practice.
+
+The form itself is on the web page: https://statisfying.com/#contact
+
+---
+
+Statisfying Ltd is a company registered in England and Wales, company number 17343447. Registered office: 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ.
+
+Oracle, Java, MySQL, and NetSuite are registered trademarks of Oracle and/or its affiliates. Microsoft, Excel, Microsoft 365 and Windows are trademarks of the Microsoft group of companies. Stripe is a trademark of Stripe, Inc. Other names may be trademarks of their respective owners. DataFerry is not endorsed by Oracle, Microsoft or Stripe.

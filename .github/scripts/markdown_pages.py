@@ -42,6 +42,7 @@ COMMAND = "python3 .github/scripts/markdown_pages.py"
 PAGES = [
     ("index.html", "markdown/home.md"),
     ("happystats/index.html", "markdown/happystats.md"),
+    ("about/index.html", "markdown/about.md"),
     ("approach/index.html", "markdown/approach.md"),
     ("privacy/index.html", "markdown/privacy.md"),
 ]

@@ -20,7 +20,8 @@ its page, run `python3 .github/scripts/markdown_pages.py` and commit the result.
 
 ## What still needs a person
 
-- Product status, platforms and features are repeated in `llms.txt` and `_includes/structured-data.html`.
+- Product status, platforms and features are repeated in `about/index.html`, `llms.txt` and
+  `_includes/structured-data.html`.
   When they change on a page, change them there too.
 - When the privacy notice changes, change its visible "Last updated" date.
 - A new page needs a Markdown copy: the steps are at the top of `.github/scripts/markdown_pages.py`.

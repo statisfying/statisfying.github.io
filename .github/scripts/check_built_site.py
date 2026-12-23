@@ -31,6 +31,7 @@ EVERY_PAGE = ["Organization", "WebSite"]
 ALSO = {
     "index.html": ["SoftwareApplication", "SoftwareApplication"],
     "happystats/index.html": ["SoftwareApplication"],
+    "about/index.html": ["AboutPage"],
 }
 
 errors = []

@@ -35,5 +35,6 @@ Points that are easy to get wrong:
 - [All the main pages in one file](https://statisfying.com/llms-full.txt)
 - [DataFerry](https://statisfying.com/markdown/home.md)
 - [HappyStats](https://statisfying.com/markdown/happystats.md)
+- [About](https://statisfying.com/markdown/about.md)
 - [Our approach](https://statisfying.com/markdown/approach.md)
 - [Privacy notice](https://statisfying.com/markdown/privacy.md)

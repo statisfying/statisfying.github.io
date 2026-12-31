@@ -1,0 +1,108 @@
+# Checks the site on every pull request to main, and again after each push to
+# main, so a broken include, link or image shows up here before it goes live.
+#
+# Two jobs, so the pull request shows which kind of problem it is:
+#   house-style      no em dashes in the site's own pages, styles and notes, and
+#                    the Markdown copies of the pages are up to date
+#   build-and-proof  build with Jekyll as GitHub Pages does, then check links,
+#                    anchors, images and alt text in the built pages, links in
+#                    the text files written for AI tools, and structured data
+#
+# Actions are pinned to a commit, with the version alongside, so an upstream
+# change cannot alter this check without a pull request here.
+
+name: Site check
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A newer push to the same branch makes an older run pointless.
+concurrency:
+  group: site-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  house-style:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: No em dashes
+        # The rule and what it covers are in the script, which the commit hook
+        # also runs.
+        run: sh .github/scripts/no_em_dashes.sh
+
+      - name: Markdown copies match their pages
+        # markdown/*.md and llms-full.txt are generated from the pages and
+        # committed, because GitHub Pages cannot generate them itself. This
+        # generates them again and compares. The hook in .githooks/ normally
+        # keeps them up to date; this catches commits made without it. If it
+        # fails, run the same command without --check and commit the result.
+        # always(): report this even when the em dash check has failed.
+        if: always()
+        run: python3 .github/scripts/markdown_pages.py --check
+
+  build-and-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      # Pages builds in production mode and looks up the repo's own details.
+      JEKYLL_ENV: production
+      PAGES_REPO_NWO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Write the Gemfile
+        # The repo commits no Gemfile (Pages does not need one), so the job
+        # writes its own. _config.yml already keeps Gemfile, Gemfile.lock and
+        # vendor/ out of the built site.
+        # Versions match what GitHub Pages runs (https://pages.github.com/versions.json):
+        # github-pages 232, which brings Jekyll 3.10 and the Pages plugins.
+        # Raise them when Pages does.
+        run: |
+          cat > Gemfile <<'EOF'
+          source "https://rubygems.org"
+          gem "github-pages", "232", group: :jekyll_plugins
+          gem "html-proofer", "5.2.3"
+          EOF
+
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
+        with:
+          ruby-version: "3.3" # Pages runs 3.3.4
+          bundler-cache: true
+
+      - name: Build the site
+        id: build
+        # A missing include or broken Liquid stops the build. Pages itself
+        # only warns about bad front matter, so ask Jekyll to stop on it too.
+        run: bundle exec jekyll build --strict_front_matter --trace
+
+      - name: Check links, anchors and images
+        # Internal links and #anchors must point at something that exists;
+        # images must exist and have alt text (alt="" is fine for decoration).
+        # Links to https://statisfying.com/ are checked as internal ones.
+        # Other sites are not checked: they come and go, and would make this
+        # fail for reasons that have nothing to do with the change.
+        # happysync/ is generated in another repository and copied as is,
+        # so links into it are checked but its own pages are not.
+        run: >
+          bundle exec htmlproofer ./_site
+          --disable-external
+          --ignore-files '/\/happysync\//'
+          --swap-urls '^https\://statisfying\.com/:/'
+
+      - name: Check the text files and structured data
+        # html-proofer reads only web pages. This covers links and #anchors in
+        # llms.txt and the Markdown copies, that those files are published
+        # exactly as written, and that every JSON-LD block parses and describes
+        # what it should. The script says how to add a page.
+        # always(): report this too when only the link check above has failed.
+        if: always() && steps.build.outcome == 'success'
+        run: python3 .github/scripts/check_built_site.py _site

@@ -1,0 +1,235 @@
+---
+nav: dataferry
+article: "Trial balance export layout"
+last_modified_at: 2026-12-31
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DataFerry GL trial balance export: file layout and rules</title>
+<meta name="description" content="The layout of the trial balance DataFerry GL exports from Oracle NetSuite OneWorld for HappyStats: columns, signs, what each amount covers, what is left out and the Tie-out sheet.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://statisfying.com/dataferry/trial-balance/">
+<link rel="alternate" type="text/markdown" href="/markdown/dataferry-trial-balance.md">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://statisfying.com/dataferry/trial-balance/">
+<meta property="og:site_name" content="statisfying">
+<meta property="og:title" content="DataFerry GL trial balance export: file layout and rules">
+<meta property="og:description" content="The layout of the trial balance DataFerry GL exports from Oracle NetSuite OneWorld for HappyStats: columns, signs, what each amount covers, what is left out and the Tie-out sheet.">
+<meta property="og:image" content="https://statisfying.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The DataFerry tugboat, in a hard hat, pushing a spreadsheet.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://statisfying.com/og-image.png">
+
+<link rel="stylesheet" href="../../styles.css">
+{% include structured-data.html %}
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+{% include header.html %}
+
+<main id="main" class="legal reference">
+  <div class="wrap">
+
+    <div class="legal-head">
+      <p class="eyebrow">DataFerry GL reference</p>
+      <h1>Trial balance export layout</h1>
+      <p class="updated">Checked against the product on 31 December 2026. DataFerry GL is in testing and not yet released, so details may change.</p>
+    </div>
+
+    <div class="summary">
+      <h2>The short version</h2>
+      <p>Export TB, in DataFerry GL, writes a trial balance from an Oracle<sup>&reg;</sup> NetSuite OneWorld account to a new Microsoft Excel workbook, in the layout the HappyStats importer reads.</p>
+      <p>The first sheet has four columns, <strong>Account Code, Account Name, Amount and Category</strong>, with one row for each account. Debits are positive, credits are negative, and the amounts add up to nil.</p>
+    </div>
+
+    <div class="legal-body unnumbered">
+
+      <section id="columns">
+        <h2>The Trial Balance sheet</h2>
+        <p>The first sheet is named Trial Balance. Row 1 holds the headings and the accounts start on row 2, sorted by account code as text.</p>
+        <table class="who">
+          <thead>
+            <tr><th scope="col">Column</th><th scope="col">What it holds</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Account Code</td>
+              <td data-l="What it holds">The account number, stored as text so that leading zeros survive. An account with no number shows its internal ID instead, as <code>id:1234</code>, and sorts last</td>
+            </tr>
+            <tr>
+              <td>Account Name</td>
+              <td data-l="What it holds">The account's name</td>
+            </tr>
+            <tr>
+              <td>Amount</td>
+              <td data-l="What it holds">One signed number in the subsidiary's own currency. Debits are positive and credits are negative</td>
+            </tr>
+            <tr>
+              <td>Category</td>
+              <td data-l="What it holds">The account type, such as <code>Bank</code>, <code>Accounts Payable</code>, <code>Equity</code>, <code>Income</code> or <code>Cost of Goods Sold</code></td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Example</h3>
+        <p>Illustrative. These are not a real company's figures.</p>
+        <table class="who tb-sample">
+          <caption class="visually-hidden">Illustrative example, not a real company's figures: the first sheet of an exported trial balance</caption>
+          <thead>
+            <tr><th scope="col">Account Code</th><th scope="col">Account Name</th><th scope="col">Amount</th><th scope="col">Category</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>0010</td>
+              <td data-l="Account Name">Office equipment</td>
+              <td data-l="Amount">24,000.00</td>
+              <td data-l="Category">Fixed Asset</td>
+            </tr>
+            <tr>
+              <td>1000</td>
+              <td data-l="Account Name">Current account</td>
+              <td data-l="Amount">86,400.00</td>
+              <td data-l="Category">Bank</td>
+            </tr>
+            <tr>
+              <td>1100</td>
+              <td data-l="Account Name">Trade debtors</td>
+              <td data-l="Amount">61,250.00</td>
+              <td data-l="Category">Accounts Receivable</td>
+            </tr>
+            <tr>
+              <td>2100</td>
+              <td data-l="Account Name">Trade creditors</td>
+              <td data-l="Amount">-38,900.00</td>
+              <td data-l="Category">Accounts Payable</td>
+            </tr>
+            <tr>
+              <td>3000</td>
+              <td data-l="Account Name">Share capital</td>
+              <td data-l="Amount">-1,000.00</td>
+              <td data-l="Category">Equity</td>
+            </tr>
+            <tr>
+              <td>3200</td>
+              <td data-l="Account Name">Retained earnings</td>
+              <td data-l="Amount">-71,560.00</td>
+              <td data-l="Category">Equity</td>
+            </tr>
+            <tr>
+              <td>4000</td>
+              <td data-l="Account Name">Sales</td>
+              <td data-l="Amount">-412,300.00</td>
+              <td data-l="Category">Income</td>
+            </tr>
+            <tr>
+              <td>5000</td>
+              <td data-l="Account Name">Cost of sales</td>
+              <td data-l="Amount">238,110.00</td>
+              <td data-l="Category">Cost of Goods Sold</td>
+            </tr>
+            <tr>
+              <td>6100</td>
+              <td data-l="Account Name">Salaries</td>
+              <td data-l="Amount">114,000.00</td>
+              <td data-l="Category">Expense</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="amounts">
+        <h2>What each amount covers</h2>
+        <ul>
+          <li><strong>Balance sheet accounts:</strong> the balance at the end of the period.</li>
+          <li><strong>Income statement accounts:</strong> the fiscal year to date.</li>
+          <li><strong>Retained earnings:</strong> profits and losses of earlier fiscal years, plus anything posted directly to the account. No closing journal is posted in a NetSuite account, so the add-in's script there works this out.</li>
+          <li><strong>Cumulative translation adjustment:</strong> for a group with more than one currency, the figure that makes the translated trial balance balance. The trial balance report in your NetSuite account rounds this line separately, so the two can differ by a few pence.</li>
+        </ul>
+      </section>
+
+      <section id="left-out">
+        <h2>What is left out</h2>
+        <ul>
+          <li>Summary, statistical and non-posting accounts.</li>
+          <li>Accounts with a nil balance, unless you tick Include nil balances. Accounts never posted to are always left out.</li>
+          <li>Totals, subtotals, formulas and currency symbols.</li>
+        </ul>
+      </section>
+
+      <section id="tie-out">
+        <h2>The Tie-out sheet</h2>
+        <p>The second sheet is for you, and HappyStats does not read it. It lists the selections you made, the total debits and credits, the number of rows, any exchange rates used and any accounts left out because they were nil.</p>
+        <p>It also names the trial balance report to run in your NetSuite account, with the settings to use, so that you can agree the file to it. <strong>The sheet does not make that comparison for you.</strong></p>
+        <p>Run the report under a role that can see every type of transaction. A role that cannot see some of them gives a file and a report that agree with each other and are both incomplete.</p>
+      </section>
+
+      <section id="options">
+        <h2>Choices when you export</h2>
+        <table class="who">
+          <thead>
+            <tr><th scope="col">Choice</th><th scope="col">What you can pick</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Subsidiary</td>
+              <td data-l="What you can pick">One or more, each on its own or consolidated with its children</td>
+            </tr>
+            <tr>
+              <td>Period</td>
+              <td data-l="What you can pick">The end of any month or other base period, not a quarter or a year. The dialog warns you if the period is still open</td>
+            </tr>
+            <tr>
+              <td>Comparatives</td>
+              <td data-l="What you can pick">Up to four more periods, each in a file of its own</td>
+            </tr>
+            <tr>
+              <td>Adjustment periods</td>
+              <td data-l="What you can pick">Included or not</td>
+            </tr>
+            <tr>
+              <td>Accounting book</td>
+              <td data-l="What you can pick">The primary book, or another your role can see</td>
+            </tr>
+            <tr>
+              <td>Several entities</td>
+              <td data-l="What you can pick">A workbook for each, or one workbook with a sheet for each. HappyStats reads only the first sheet of a workbook</td>
+            </tr>
+            <tr>
+              <td>Multi-period layout</td>
+              <td data-l="What you can pick">One sheet with an amount column for each period. This is for review: use the standard layout for HappyStats</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="refused">
+        <h2>When no file is written</h2>
+        <p>Export TB stops, and says why, rather than write a file that is wrong. It does this if:</p>
+        <ul>
+          <li>the amounts do not add up to nil;</li>
+          <li>every amount has the same sign;</li>
+          <li>retained earnings or the translation adjustment cannot be worked out, for example because an exchange rate is missing;</li>
+          <li>an amount has more than 15 significant digits, which a workbook cannot show exactly.</li>
+        </ul>
+      </section>
+
+      <section id="next">
+        <h2>Related</h2>
+        <p><a href="/dataferry/functions/">The DataFerry GL functions</a>, <a href="/happystats/">what HappyStats does with the file</a> and <a href="/#faq">questions and answers</a>.</p>
+      </section>
+    </div>
+
+  </div>
+</main>
+
+{% include footer.html %}
+
+</body>
+</html>

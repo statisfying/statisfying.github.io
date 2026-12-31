@@ -1,0 +1,372 @@
+---
+nav: dataferry
+article: "DataFerry GL functions"
+last_modified_at: 2026-12-31
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DataFerry GL functions: DF.GL, DF.BUDGET, DF.PERIOD, DF.ACCOUNTS and DF.INFO</title>
+<meta name="description" content="Reference for the five DataFerry GL worksheet functions: arguments, defaults, examples, signs and error values, for Oracle NetSuite OneWorld accounts.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://statisfying.com/dataferry/functions/">
+<link rel="alternate" type="text/markdown" href="/markdown/dataferry-functions.md">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://statisfying.com/dataferry/functions/">
+<meta property="og:site_name" content="statisfying">
+<meta property="og:title" content="DataFerry GL functions: DF.GL, DF.BUDGET, DF.PERIOD, DF.ACCOUNTS and DF.INFO">
+<meta property="og:description" content="Reference for the five DataFerry GL worksheet functions: arguments, defaults, examples, signs and error values, for Oracle NetSuite OneWorld accounts.">
+<meta property="og:image" content="https://statisfying.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The DataFerry tugboat, in a hard hat, pushing a spreadsheet.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://statisfying.com/og-image.png">
+
+<link rel="stylesheet" href="../../styles.css">
+{% include structured-data.html %}
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+{% include header.html %}
+
+<main id="main" class="legal reference">
+  <div class="wrap">
+
+    <div class="legal-head">
+      <p class="eyebrow">DataFerry GL reference</p>
+      <h1>DataFerry GL functions</h1>
+      <p class="updated">Checked against the product on 31 December 2026. DataFerry GL is in testing and not yet released, so details may change.</p>
+    </div>
+
+    <div class="summary">
+      <h2>The short version</h2>
+      <p>DataFerry GL is an add-in that works with Microsoft Excel, for Oracle<sup>&reg;</sup> NetSuite OneWorld accounts. It adds five functions that return ledger figures, budgets, periods, accounts and connection details into cells.</p>
+      <p><strong>Debits are positive and credits are negative</strong>, for every account type, so revenue comes back as a negative number. <strong>Nothing refreshes on a timer:</strong> a figure changes when you refresh, enter a formula or change a cell it depends on.</p>
+    </div>
+
+    <div class="legal-body unnumbered">
+
+      <section id="functions">
+        <h2>The five functions</h2>
+        <table class="who">
+          <thead>
+            <tr><th scope="col">Function</th><th scope="col">What it returns</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="#df-gl">DF.GL</a></td>
+              <td data-l="What it returns">A general ledger amount for an account or group of accounts</td>
+            </tr>
+            <tr>
+              <td><a href="#df-budget">DF.BUDGET</a></td>
+              <td data-l="What it returns">A budget amount, in the same signs as <code>DF.GL</code></td>
+            </tr>
+            <tr>
+              <td><a href="#df-period">DF.PERIOD</a></td>
+              <td data-l="What it returns">An accounting period worked out from another, such as the same period last year</td>
+            </tr>
+            <tr>
+              <td><a href="#df-accounts">DF.ACCOUNTS</a></td>
+              <td data-l="What it returns">The chart of accounts, as a table</td>
+            </tr>
+            <tr>
+              <td><a href="#df-info">DF.INFO</a></td>
+              <td data-l="What it returns">A fact about the connection, such as the company name or the last refresh</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="df-gl">
+        <h2>DF.GL</h2>
+        <pre class="codeblk">DF.GL(account, period, [subsidiary], [basis], [book], [department], [class], [location], [context])</pre>
+        <p>Returns a general ledger amount, consolidated when the subsidiary you name is consolidated.</p>
+        <table class="who">
+          <thead>
+            <tr><th scope="col">Argument</th><th scope="col">Needed?</th><th scope="col">What it takes</th><th scope="col">If left out</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>account</code></td>
+              <td data-l="Needed?">Yes</td>
+              <td data-l="What it takes">One or more accounts, separated by commas. See <a href="#accounts-expression">naming accounts</a>.</td>
+              <td data-l="If left out">Not optional</td>
+            </tr>
+            <tr>
+              <td><code>period</code></td>
+              <td data-l="Needed?">Yes</td>
+              <td data-l="What it takes">A period name as your NetSuite account shows it (<code>Mar 2026</code>, <code>Q1 2026</code>, <code>FY 2026</code>, <code>Adj Mar 2026</code>), a date, or a range of months (<code>Apr 2025:Mar 2026</code>). A range works only with the <code>period</code> basis.</td>
+              <td data-l="If left out">Not optional</td>
+            </tr>
+            <tr>
+              <td><code>subsidiary</code></td>
+              <td data-l="Needed?">No</td>
+              <td data-l="What it takes">The subsidiary name. Add <code> (Consolidated)</code> to the name to include its children, in its own currency.</td>
+              <td data-l="If left out">Your role's default subsidiary, consolidated if it has children</td>
+            </tr>
+            <tr>
+              <td><code>basis</code></td>
+              <td data-l="Needed?">No</td>
+              <td data-l="What it takes"><code>period</code>: activity in the period. <code>ytd</code>: activity from the start of the fiscal year. <code>balance</code>: the balance built up since the ledger began.</td>
+              <td data-l="If left out"><code>period</code> for income statement accounts and <code>balance</code> for balance sheet accounts. A mix of the two needs a basis</td>
+            </tr>
+            <tr>
+              <td><code>book</code></td>
+              <td data-l="Needed?">No</td>
+              <td data-l="What it takes">An accounting book, by name or ID</td>
+              <td data-l="If left out">The primary book</td>
+            </tr>
+            <tr>
+              <td><code>department</code>, <code>class</code>, <code>location</code></td>
+              <td data-l="Needed?">No</td>
+              <td data-l="What it takes">One of each, by name or ID. A parent includes its children.</td>
+              <td data-l="If left out">All, including transactions with none</td>
+            </tr>
+            <tr>
+              <td><code>context</code></td>
+              <td data-l="Needed?">No</td>
+              <td data-l="What it takes">A parent subsidiary whose currency the figure should be shown in, so that entity columns add up to the consolidated column</td>
+              <td data-l="If left out">The subsidiary's own currency</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Examples</h3>
+        <p>Revenue for the group, year to date, shown as a positive number:</p>
+        <pre class="codeblk">=-DF.GL("4000:4999", "Mar 2026", "UK Holdings Ltd (Consolidated)", "ytd")</pre>
+        <p>One account at one location, for the month:</p>
+        <pre class="codeblk">=DF.GL("6100", "Mar 2026", "UK Trading Ltd", "period", , , , "London")</pre>
+        <p>The last twelve months, to the period in cell B1:</p>
+        <pre class="codeblk">=DF.GL("4000:4999", DF.PERIOD($B$1, -11) &amp; ":" &amp; $B$1, , "period")</pre>
+      </section>
+
+      <section id="accounts-expression">
+        <h2>Naming accounts</h2>
+        <p>The <code>account</code> argument takes any of these. Combine them with commas, or point it at a single row or column of cells.</p>
+        <table class="who">
+          <thead>
+            <tr><th scope="col">Write</th><th scope="col">To get</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>4000</code></td>
+              <td data-l="To get">Account 4000 only, even if it has accounts below it</td>
+            </tr>
+            <tr>
+              <td><code>4000+</code></td>
+              <td data-l="To get">Account 4000 and every account below it</td>
+            </tr>
+            <tr>
+              <td><code>4000:4999</code></td>
+              <td data-l="To get">Every account numbered from 4000 to 4999</td>
+            </tr>
+            <tr>
+              <td><code>type:Expense</code></td>
+              <td data-l="To get">Every account of that type</td>
+            </tr>
+            <tr>
+              <td><code>id:123</code></td>
+              <td data-l="To get">The account with that internal ID, for a chart without account numbers</td>
+            </tr>
+            <tr>
+              <td><code>special:RetainedEarnings</code>, <code>special:CTA</code>, <code>special:NetIncome</code></td>
+              <td data-l="To get">Retained earnings, the cumulative translation adjustment, and net income</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>Wildcards such as <code>4*</code> are not accepted: write the range instead. An account number with leading zeros must be entered as text, or the zeros are lost before the add-in sees them.</p>
+      </section>
+
+      <section id="df-budget">
+        <h2>DF.BUDGET</h2>
+        <pre class="codeblk">DF.BUDGET(account, period, [subsidiary], [category], [basis], [book], [department], [class], [location], [context])</pre>
+        <p>Takes the same arguments as <code>DF.GL</code>, with a budget category added in fourth place. These are the differences:</p>
+        <ul>
+          <li><strong>One subsidiary at a time.</strong> Consolidated budgets are not available in this version. A consolidated subsidiary returns <code>#VALUE!</code>, and so does leaving the subsidiary out when your default is consolidated.</li>
+          <li><strong><code>context</code> is not available.</strong> Giving one returns <code>#VALUE!</code>.</li>
+          <li><strong><code>category</code></strong> is a budget category, by name or ID. Left out, it uses the default category in Settings. If your NetSuite account uses budget categories and no default is set, the cell returns <code>#VALUE!</code>.</li>
+          <li><strong><code>basis</code></strong> is <code>period</code> for every account type unless you say otherwise.</li>
+          <li><strong>Currency.</strong> A budget comes back in the currency your NetSuite account holds it in, without conversion. For a global budget category, that is the currency of the top-level subsidiary.</li>
+          <li><strong>No budget</strong> for what you asked returns 0, not an error.</li>
+        </ul>
+        <h3>Example</h3>
+        <p>The variance between actual and budget for one account in one subsidiary:</p>
+        <pre class="codeblk">=DF.GL($A5, $B$1, "UK Trading Ltd", "period") - DF.BUDGET($A5, $B$1, "UK Trading Ltd")</pre>
+      </section>
+
+      <section id="df-period">
+        <h2>DF.PERIOD</h2>
+        <pre class="codeblk">DF.PERIOD(period, [offset], [property], [subsidiary])</pre>
+        <p>Works out one accounting period from another, so a pack rolls forward when you change one cell.</p>
+        <table class="who">
+          <thead>
+            <tr><th scope="col">Argument</th><th scope="col">Needed?</th><th scope="col">What it takes</th><th scope="col">If left out</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>period</code></td>
+              <td data-l="Needed?">Yes</td>
+              <td data-l="What it takes">A period, quarter or year name, or a date</td>
+              <td data-l="If left out">Not optional</td>
+            </tr>
+            <tr>
+              <td><code>offset</code></td>
+              <td data-l="Needed?">No</td>
+              <td data-l="What it takes">A whole number of periods, negative for earlier. Or text such as <code>-1y</code> or <code>-1q</code> to move by years or quarters, which is the safe way to ask for last year when a year does not have twelve periods.</td>
+              <td data-l="If left out">0</td>
+            </tr>
+            <tr>
+              <td><code>property</code></td>
+              <td data-l="Needed?">No</td>
+              <td data-l="What it takes"><code>name</code>, <code>start</code>, <code>end</code>, <code>year</code>, <code>quarter</code>, <code>yearstart</code>, <code>index</code>, <code>id</code>, <code>isclosed</code> or <code>isadjustment</code></td>
+              <td data-l="If left out"><code>name</code></td>
+            </tr>
+            <tr>
+              <td><code>subsidiary</code></td>
+              <td data-l="Needed?">No</td>
+              <td data-l="What it takes">Whose fiscal calendar to use, and whose status <code>isclosed</code> reports</td>
+              <td data-l="If left out">Your role's subsidiary</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Examples</h3>
+        <p>The same period last year:</p>
+        <pre class="codeblk">=DF.PERIOD($B$1, "-1y")</pre>
+        <p>The first period of the fiscal year:</p>
+        <pre class="codeblk">=DF.PERIOD($B$1, 0, "yearstart")</pre>
+      </section>
+
+      <section id="df-accounts">
+        <h2>DF.ACCOUNTS</h2>
+        <pre class="codeblk">DF.ACCOUNTS([subsidiary], [type], [include_inactive])</pre>
+        <p>Returns the chart of accounts as a table with a header row. It fills the cells it needs in Microsoft 365 and Excel 2021 or later. In Excel 2016 and 2019, select a range first and enter it as an array formula.</p>
+        <table class="who">
+          <thead>
+            <tr><th scope="col">Argument</th><th scope="col">Needed?</th><th scope="col">What it takes</th><th scope="col">If left out</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>subsidiary</code></td>
+              <td data-l="Needed?">No</td>
+              <td data-l="What it takes">Only accounts available to this subsidiary</td>
+              <td data-l="If left out">Every account your role can see</td>
+            </tr>
+            <tr>
+              <td><code>type</code></td>
+              <td data-l="Needed?">No</td>
+              <td data-l="What it takes">An account type such as <code>Expense</code>, or several separated by commas</td>
+              <td data-l="If left out">Every type that takes postings</td>
+            </tr>
+            <tr>
+              <td><code>include_inactive</code></td>
+              <td data-l="Needed?">No</td>
+              <td data-l="What it takes"><code>TRUE</code> to include inactive accounts</td>
+              <td data-l="If left out"><code>FALSE</code></td>
+            </tr>
+          </tbody>
+        </table>
+        <p>The columns, in order, are Number, Name, Type, Special, Parent number, Summary, Currency, Internal ID and Inactive.</p>
+        <h3>Example</h3>
+        <p>Active expense accounts for one subsidiary:</p>
+        <pre class="codeblk">=DF.ACCOUNTS("UK Trading Ltd", "Expense")</pre>
+      </section>
+
+      <section id="df-info">
+        <h2>DF.INFO</h2>
+        <pre class="codeblk">DF.INFO(property)</pre>
+        <p>Returns one fact about the connection, for a cover sheet. These are the properties:</p>
+        <table class="who">
+          <thead>
+            <tr><th scope="col">Property</th><th scope="col">What it returns</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>account</code>, <code>companyname</code>, <code>environment</code></td>
+              <td data-l="What it returns">The NetSuite account ID, the company name, and whether it is a production, sandbox or release preview account</td>
+            </tr>
+            <tr>
+              <td><code>user</code>, <code>role</code>, <code>subsidiary</code></td>
+              <td data-l="What it returns">The signed-in user's email address, their role, and the role's default subsidiary</td>
+            </tr>
+            <tr>
+              <td><code>connected</code>, <code>lastrefresh</code>, <code>lasterror</code></td>
+              <td data-l="What it returns">Whether the add-in is connected, when the last full refresh finished, and the latest message</td>
+            </tr>
+            <tr>
+              <td><code>openperiods</code></td>
+              <td data-l="What it returns">Subsidiaries and periods used since the last full refresh that were still open</td>
+            </tr>
+            <tr>
+              <td><code>adjustment</code>, <code>budgetcategory</code></td>
+              <td data-l="What it returns">Whether the workbook includes adjustment periods, and its default budget category</td>
+            </tr>
+            <tr>
+              <td><code>permissions</code></td>
+              <td data-l="What it returns">Transaction types your role cannot see. Anything listed here may be missing from your figures</td>
+            </tr>
+            <tr>
+              <td><code>licence</code>, <code>trialends</code></td>
+              <td data-l="What it returns">The state of your licence, and the date the free period ends</td>
+            </tr>
+            <tr>
+              <td><code>version</code></td>
+              <td data-l="What it returns">The version of the add-in</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Example</h3>
+        <p>A cover-sheet line that warns when a figure came from an open period:</p>
+        <pre class="codeblk">=IF(DF.INFO("openperiods")="", "All periods closed", "Open: " &amp; DF.INFO("openperiods"))</pre>
+      </section>
+
+      <section id="errors">
+        <h2>What the error values mean</h2>
+        <p>A problem always shows as an error value, never as text, because <code>SUM</code> skips text and the total would be wrong without warning.</p>
+        <table class="who">
+          <thead>
+            <tr><th scope="col">Value</th><th scope="col">What it means</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>#VALUE!</code></td>
+              <td data-l="What it means">An argument is written wrongly or cannot be used here, such as an unknown basis</td>
+            </tr>
+            <tr>
+              <td><code>#REF!</code></td>
+              <td data-l="What it means">The argument reads correctly, but your NetSuite account has nothing by that name, or your role cannot see it</td>
+            </tr>
+            <tr>
+              <td><code>#N/A</code></td>
+              <td data-l="What it means">The figure is still loading, or the refresh could not finish. The add-in's task pane says why</td>
+            </tr>
+            <tr>
+              <td><code>#NAME?</code></td>
+              <td data-l="What it means">The add-in is not loaded on this computer</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="missing">
+        <h2>When a figure can be too low</h2>
+        <p>DataFerry GL reads only what your NetSuite role can see. If the role cannot see a type of transaction, those transactions are left out of every figure, and a trial balance still balances without them. <code>DF.INFO("permissions")</code> lists the types your role cannot see.</p>
+      </section>
+
+      <section id="next">
+        <h2>Related</h2>
+        <p><a href="/dataferry/trial-balance/">The trial balance export layout</a>, <a href="/#gl">what DataFerry GL does</a> and <a href="/#faq">questions and answers</a>.</p>
+      </section>
+    </div>
+
+  </div>
+</main>
+
+{% include footer.html %}
+
+</body>
+</html>

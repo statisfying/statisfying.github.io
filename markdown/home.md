@@ -141,9 +141,11 @@ HappyStats prepares statutory accounts under UK GAAP or IFRS, for a single compa
 
 Get in touch
 
-Early access to DataFerry GL is for finance teams on Oracle NetSuite OneWorld who prepare management or statutory accounts in Excel workbooks. Tell us how your NetSuite account is set up and we will be in touch within two working days. If it is DataFerry Payments or HappyStats you are after, say so below.
+Early access to DataFerry GL is for finance teams on Oracle NetSuite OneWorld who prepare management or statutory accounts in Excel workbooks. Tell us what you would like to do in Excel. For DataFerry Payments or HappyStats, mention the product in your message. We will reply within two working days.
 
-We use what you send only to reply to you, and we do not pass it on. Statisfying Ltd is the data controller: the [privacy notice](https://statisfying.com/privacy/) says what that means in practice.
+**Please leave out passwords, sign-in links, codes and confidential financial information.**
+
+Statisfying Ltd uses your details to reply to you. Web3Forms delivers your message and hCaptcha helps prevent spam. Our [privacy notice](https://statisfying.com/privacy/) explains what each service receives.
 
 The form itself is on the web page: https://statisfying.com/#contact
 

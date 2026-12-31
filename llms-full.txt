@@ -147,9 +147,11 @@ HappyStats prepares statutory accounts under UK GAAP or IFRS, for a single compa
 
 Get in touch
 
-Early access to DataFerry GL is for finance teams on Oracle NetSuite OneWorld who prepare management or statutory accounts in Excel workbooks. Tell us how your NetSuite account is set up and we will be in touch within two working days. If it is DataFerry Payments or HappyStats you are after, say so below.
+Early access to DataFerry GL is for finance teams on Oracle NetSuite OneWorld who prepare management or statutory accounts in Excel workbooks. Tell us what you would like to do in Excel. For DataFerry Payments or HappyStats, mention the product in your message. We will reply within two working days.
 
-We use what you send only to reply to you, and we do not pass it on. Statisfying Ltd is the data controller: the [privacy notice](https://statisfying.com/privacy/) says what that means in practice.
+**Please leave out passwords, sign-in links, codes and confidential financial information.**
+
+Statisfying Ltd uses your details to reply to you. Web3Forms delivers your message and hCaptcha helps prevent spam. Our [privacy notice](https://statisfying.com/privacy/) explains what each service receives.
 
 The form itself is on the web page: https://statisfying.com/#contact
 
@@ -694,14 +696,14 @@ Web page: https://statisfying.com/privacy/
 
 Legal
 
-Last updated 2 December 2026
+Last updated 31 December 2026
 
 ### The short version
 
-- The only personal data this site asks you for is what you type into the contact form: your name, your email address, what you are interested in, and your message.
-- We use it to reply to you. We do not put you on a mailing list, we do not sell it, and we do not pass it to anyone beyond the services that carry the message to us.
-- The site sets no cookies of its own and runs no analytics. Reading it sends nothing to any other company: the typefaces are served from this site rather than from Google, and the anti-spam check does not load until you start using the contact form.
-- You can ask us what we hold, ask us to correct it, or ask us to delete it, by emailing [privacy@statisfying.com](mailto:privacy@statisfying.com). Deleting an enquiry needs no reason and we will confirm when it is done.
+- GitHub Pages hosts this site and logs visitors' IP addresses for security. We run no analytics or advertising.
+- We use your enquiry to reply to you. Web3Forms delivers it and we use spam checks to protect the form. We do not sell your details or add you to a mailing list.
+- If you return here from a NetSuite sign-in, keep the address and code private. Use only the sign-in box you opened in Excel and follow the instructions on the return page.
+- To ask for a copy of your data, a correction or deletion, email [privacy@statisfying.com](mailto:privacy@statisfying.com).
 
 ### Who we are
 
@@ -715,89 +717,81 @@ Statisfying Ltd is the data controller for the personal data described in this n
 
 ### What this notice covers
 
-This notice covers statisfying.com and the contact form on it.
+This notice covers visits to statisfying.com, the contact form and the pages you may reach after signing in to NetSuite.
 
-It does not cover the data you work on inside HappyStats. That runs on your own machine, and your entity details, trial balances and finished accounts stay in your own files. There is no statisfying account and no statisfying server in the path, so we never receive them and there is nothing there for us to be a controller of.
-
-HappyStats does send data out in places, but to parties you choose rather than to us. Your iXBRL goes to the Companies House filing gateway when you file. Your document goes to the Companies House validator if you switch that on. If you drive HappyStats with a cloud AI model, that provider receives whatever you pass it, on its own terms. In each of those you are the controller, and we are not in the path.
-
-If an account layer is ever added to HappyStats, so that we do hold something of yours, this notice will say so before it goes live rather than after.
+HappyStats runs on your own computer. Your trial balances and accounts stay in your files. If you file with Companies House, it receives your iXBRL. If you turn on the Companies House validator, it receives the document you choose to check. If you use a cloud AI service, its provider receives what you send it. Those services have their own privacy terms.
 
 ### When you visit the site
 
-The site is published with GitHub Pages, a service of GitHub, Inc. GitHub's documentation states that when someone visits a GitHub Pages site, the visitor's IP address is logged and stored for security purposes, whether or not they have a GitHub account. We do not see those logs.
+[GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) receives the address your browser requests. GitHub logs your IP address for security, even if you have no GitHub account. We do not see those logs.
 
-We add nothing to them. There is no analytics on this site, no tracking pixel, no advertising and no third-party fonts: both typefaces are served from this domain rather than from Google Fonts. Reading a page makes no request to any other company at all, unless and until you start using the contact form.
+We serve our own fonts and use no tracking pixels. Our legitimate interest is keeping the site available and protecting it from abuse (UK GDPR Article 6(1)(f)).
 
-**Lawful basis:** legitimate interests, UK GDPR Article 6(1)(f). The interest is keeping the site available and defended against abuse, which is hard to do without a server log.
+### When you return from NetSuite
+
+If you need to finish signing in through this site, your browser sends the full return address to GitHub Pages. It can include a one-time code, account, user and role identifiers, a value that links the response to your sign-in, or details of an error.
+
+The page displays those values so you can finish signing in or see what went wrong. Its script makes no further requests and does not save the values. The address may remain in your browser history or on your clipboard.
+
+**Keep the address and code private.** Follow the instructions in the Excel window where you started. Do not send the address, code or a screenshot to anyone, including support. If you did not start the sign-in, close the page.
 
 ### When you use the contact form
 
-**What we collect.** Your name, your email address, the option you picked under "I'm interested in", and your message. Nothing else is asked for and nothing else is collected. Leaving the form alone means we collect nothing from you at all.
+When you send the form, we receive your name, email address, the option you chose and your message. Please leave out passwords, sign-in links, codes and confidential financial information.
 
-**Why.** So that we can read your enquiry and reply to it.
+The spam check starts when you hover over the form, tap it, focus a field or use the keyboard in the form. This can happen before you send anything. The services below may receive technical information about your device and connection.
 
-**Lawful basis.** Legitimate interests, UK GDPR Article 6(1)(f): you asked us to get in touch, and a reply is the thing you asked for. Where an enquiry turns into us supplying HappyStats or DataFerry to you, we rely instead on Article 6(1)(b), steps taken at your request before entering into a contract.
+We have a legitimate interest in answering enquiries and preventing spam (UK GDPR Article 6(1)(f)). If you ask us to take steps needed to enter into a contract with you, we rely on Article 6(1)(b) for those steps.
 
-**What we do not do.** We do not add you to a mailing list, we do not build a profile of you, we do not sell or share your details for anyone else's marketing, and no decision about you is made by automated means.
+We do not build marketing profiles or share your details for anyone else's marketing.
 
 ### Who else handles it
 
-Sending a message through the form means it passes through the services below before it reaches us. Each one acts on our instructions, under its own contract with us or with our provider.
+Different services handle different parts of your visit. The form sends your enquiry to Web3Forms, which delivers it to our email inbox.
 
-| Who | What they do with it | Where | Transfer safeguard |
+| Service | What it handles | Where | Published terms |
 | --- | --- | --- | --- |
-| Web3Creative (trading as Web3Forms) | Receives the form submission and emails it to us, as our processor. Their published policy says submissions are deleted automatically within three years at the latest. | India, on infrastructure provided by Amazon Web Services, Cloudflare and Hetzner | Standard Contractual Clauses, under their data processing agreement |
-| CleanTalk and Akismet | Spam filtering for Web3Forms. Your IP address and email address may be sent to them so that a real enquiry is told apart from an automated one. | Outside the UK | Web3Forms' agreements with them, under the same data processing agreement |
-| Intuition Machines, Inc. (hCaptcha) | Runs the anti-spam check on the form, and loads only once you start using it. Collects your IP address, browser, device and operating system, and interaction signals such as mouse movement, scrolling and key presses, to judge whether you are a person. | United States | Standard Contractual Clauses, and the UK Extension to the EU-US Data Privacy Framework |
-| GitHub, Inc. | Hosts and serves the site, and logs visitors' IP addresses for security. | United States | GitHub's own privacy statement and transfer terms |
+| GitHub, Inc. | Serves the requested page and logs your IP address for security. | United States | [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) covers the UK Extension to the EU-US Data Privacy Framework. |
+| Web3Creative (trading as Web3Forms) | Processes and stores your submission. It may also record your IP address, browser details, submission time and referring page for delivery, troubleshooting and spam prevention. | India, with infrastructure in several regions provided by Amazon Web Services, Cloudflare and Hetzner | The [data processing agreement](https://web3forms.com/dpa) describes standard contractual clauses and the UK Addendum. |
+| CleanTalk and Akismet | Web3Forms may send them your IP address and email address to check for spam. | United States and other locations | Listed as sub-processors in the Web3Forms agreement. |
+| Intuition Machines, Inc. (hCaptcha) | Checks for automated activity using your IP address, browser and device details, and signals such as pointer movements and key presses. | United States | [hCaptcha's privacy policy](https://www.hcaptcha.com/privacy) covers the UK Extension to the EU-US Data Privacy Framework. |
 
-Beyond these, your enquiry reaches our own email. We will share it further only if the law requires it of us, and we will tell you if that happens unless we are forbidden to.
+We may also have to disclose information if the law requires it.
 
 ### Sending your data outside the UK
 
-Every recipient in the table above is outside the United Kingdom, and the safeguard relied on for each is named in its row. Those safeguards are what UK GDPR Chapter V requires before personal data leaves the country.
-
-If you want to see the safeguard that applies to a particular transfer, ask us at [privacy@statisfying.com](mailto:privacy@statisfying.com) and we will point you at the document.
+Some of these services process personal data outside the UK. The table links to their published terms. For details of the safeguards for a particular transfer or to ask for a copy, email [privacy@statisfying.com](mailto:privacy@statisfying.com).
 
 ### How long we keep it
 
-- **Enquiries that go nowhere.** We keep the email for 24 months from the last time we heard from you, then delete it. You do not have to wait: ask and we will delete it sooner.
-- **Enquiries that become a customer relationship.** The records belonging to that relationship are kept while it lasts, and then for six years from the end of the accounting period they fall in. That is the longer of the two periods a UK company works to: CA 2006 s.388 requires a private company to keep its accounting records for three years, and HMRC requires six.
-- **What the services above hold.** Their own retention applies and we do not control it. Web3Forms deletes form submissions within three years at the latest. hCaptcha says it keeps no long-term data about the people it checks.
+- **Enquiries.** If you do not become a customer, we delete our email correspondence 24 months after we last heard from you. You can ask us to delete it sooner.
+- **Customer records.** We keep these while you are a customer and then for six years from the end of the accounting period each record relates to.
+- **Web3Forms.** Its copy is separate from our email. The [default expiry period](https://web3forms.com/privacy) for submissions is 1,095 days (three years). The period can vary by form and automatic expiry can be switched off on some plans. Changing the setting does not change the expiry date of existing submissions.
+- **hCaptcha.** Its privacy policy says it keeps no long-term data about the people it checks.
 
 ### Your rights
 
-Under the UK GDPR you can ask us to:
+You can ask us for a copy of your personal data, ask us to correct errors or request deletion. You can also ask us to restrict how we use your data or, in some circumstances, transfer it in a portable format.
 
-- give you a copy of the personal data we hold about you (Article 15);
-- correct it, if it is wrong or incomplete (Article 16);
-- delete it (Article 17);
-- restrict what we do with it while something is in dispute (Article 18);
-- hand it over in a portable form, to you or to someone else (Article 20);
-- stop processing it altogether, since we rely on legitimate interests (Article 21).
+**You can object to processing based on legitimate interests.** Tell us how it affects you so we can consider your circumstances.
 
-Email [privacy@statisfying.com](mailto:privacy@statisfying.com). There is no charge, we will reply within one month, and you do not have to give a reason for asking us to delete an enquiry. We may ask you to confirm who you are first, which is a protection for you rather than an obstacle.
+Email [privacy@statisfying.com](mailto:privacy@statisfying.com). We may need to check your identity. We normally respond within one month, free of charge. If we need more time or cannot meet your request, we will explain why.
 
 ### Cookies
 
-This site sets no cookies of its own, on any page.
+We set no cookies of our own. The contact form loads hCaptcha when the spam check starts, even if you never send a message.
 
-The contact form carries an anti-spam check, and that check does set cookies. hCaptcha sets a first-party cookie called `hmt_id`, which lasts 30 days, along with short-lived session cookies, so that it can tell people apart from bots.
-
-It does not load until you use the form. Reading the site, the home page included, loads nothing from hCaptcha and sets no cookie at all: the check loads the moment you first hover over, tap or type into the form, and not before. Never touch the form and nothing is ever set.
-
-Nothing on this site profiles you, and nothing follows you to other sites.
+hCaptcha may set cookies. Its [cookie disclosure](https://www.hcaptcha.com/privacy) lists `hmt_id` for anonymous service statistics and technical functions such as accessibility support. It lists a duration of 30 days.
 
 ### Complaints
 
-If you think we have handled your data badly, tell us at [privacy@statisfying.com](mailto:privacy@statisfying.com) and we will try to put it right.
+If you are unhappy with how we have handled your personal data, email [privacy@statisfying.com](mailto:privacy@statisfying.com) so we can investigate.
 
-You can also complain to the Information Commissioner's Office, the UK's data protection regulator, at [ico.org.uk/make-a-complaint](https://ico.org.uk/make-a-complaint/) or by post to Wycliffe House, Water Lane, Wilmslow, Cheshire, SK9 5AF. It costs nothing, and you do not have to come to us first.
+You also have the right to [complain to the Information Commissioner's Office](https://ico.org.uk/make-a-complaint/), the UK data protection regulator.
 
 ### Changes to this notice
 
-We will update this notice when what we do changes, and the date at the top will change with it. If we start doing something materially different with your personal data, we will say so here before we start, not afterwards.
+We will update this notice before we use your personal data for a new purpose. The date at the top shows when we last changed it.
 
 ---
 

@@ -60,23 +60,18 @@ code{font-family:var(--font-mono);font-size:12.5px}
 <main>
 <h1 data-failed="Sign-in did not finish">Finish signing in</h1>
 <div id="failed" hidden>
-<p><strong>The Oracle® NetSuite sign-in did not complete.</strong> Nothing has been connected, and nothing
-in your NetSuite account has been changed or shared.</p>
-<p>If you clicked Cancel or Deny on the NetSuite consent screen, that is what this is. Go back
-to your Microsoft Excel window, click Connect again, and choose Allow on the consent screen.</p>
-<p>Otherwise, what the NetSuite sign-in reported is in the table below. Go back to the Excel
-window and click Connect again. If it keeps happening, send whoever administers your
-NetSuite account the <code>error</code> value: it names the reason, and they can see the rest in the
-account's login audit trail.</p>
+<p><strong>The Oracle® NetSuite sign-in did not complete.</strong> If you chose Cancel or Deny, you can
+close this page. To try again, go back to Microsoft Excel and click Connect.</p>
+<p>If the problem continues, give your NetSuite administrator only the <code>error</code> value below.
+They can check the login audit trail.</p>
 <p id="no-code">There is nothing to paste this time, so there is nothing for the Sign in to
 NetSuite box to do with this page. Close it and start again in the Excel window.</p>
 <p id="stray-code" hidden>The address carries a code as well as an error, so the sign-in did not finish
 and that code cannot be relied on. Ignore it, close this page, and click Connect again in the Excel window.</p>
 </div>
 <div class="worked">
-<p>The Oracle® NetSuite sign-in page has sent you back here, which means the sign-in worked.
-Your Microsoft Excel session could not be reached directly, so the last step is a copy and
-paste.</p>
+<p>If you started this Oracle® NetSuite sign-in in Microsoft Excel and a code appears below,
+finish in the same Excel window. If you did not start it, close this page.</p>
 <ol>
 <li>Copy the whole address from your browser's address bar.</li>
 <li>Go back to the Excel window, to the Sign in to NetSuite box that is waiting, and paste it there.</li>
@@ -100,14 +95,13 @@ paste.</p>
 <p>Paste the whole address. The <code>code</code> on its own is not accepted, because it does not say
 which sign-in it belongs to.</p>
 </div>
-<p><strong>These values are shown only on this page.</strong> They are read out of the address in your
-browser and written on the screen. They are not sent anywhere, not stored, not logged and
-not shared: this page loads nothing from any other site, makes no request of its own, and
-tells no one you visited it.</p>
+<p><strong>Keep the address and code private.</strong> Your browser sends the full address to GitHub Pages
+to load this page and may keep it in your history. The page displays the values from the
+address without making any further requests. Do not share the address, code or a screenshot,
+even with support.</p>
 <div class="worked">
-<p>The <code>code</code> is single use and stops working after a few minutes. If it has gone stale, click
-Connect in the Excel window again and start over. If this page shows nothing at all, the
-address has no values in it: go back to the Excel window and click Connect again.</p>
+<p>The code works once. If it has expired or the table shows no code, go back to the Excel
+window and click Connect to start again.</p>
 </div>
 </main>
 <footer class="site">
